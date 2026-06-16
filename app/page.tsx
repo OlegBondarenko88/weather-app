@@ -1,4 +1,4 @@
-import { CitySearchForm } from '@/components/home/city-search-form';
+import { CitySearchForm } from '@/components/home/CitySearchForm';
 import { HomeHeader } from '@/components/home/HomeHeader';
 import { PageContainer } from '@/components/PageContainer';
 
