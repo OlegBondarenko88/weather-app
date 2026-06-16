@@ -12,6 +12,9 @@ const mockWeatherByCity: Record<string, WeatherData> = {
       condition: 'Partly cloudy',
       humidity: 62,
       windSpeed: 14,
+      uvIndex: 6,
+      sunrise: '05:12',
+      sunset: '21:04',
     },
     forecast: [
       {
@@ -46,6 +49,9 @@ const mockWeatherByCity: Record<string, WeatherData> = {
       condition: 'Overcast',
       humidity: 78,
       windSpeed: 18,
+      uvIndex: 3,
+      sunrise: '04:43',
+      sunset: '21:22',
     },
     forecast: [
       {
@@ -80,6 +86,9 @@ const mockWeatherByCity: Record<string, WeatherData> = {
       condition: 'Sunny',
       humidity: 55,
       windSpeed: 10,
+      uvIndex: 8,
+      sunrise: '05:25',
+      sunset: '20:31',
     },
     forecast: [
       {
@@ -114,6 +123,9 @@ const mockWeatherByCity: Record<string, WeatherData> = {
       condition: 'Humid',
       humidity: 82,
       windSpeed: 8,
+      uvIndex: 5,
+      sunrise: '04:26',
+      sunset: '19:02',
     },
     forecast: [
       {
@@ -148,6 +160,9 @@ const mockWeatherByCity: Record<string, WeatherData> = {
       condition: 'Clear',
       humidity: 58,
       windSpeed: 12,
+      uvIndex: 7,
+      sunrise: '05:48',
+      sunset: '21:38',
     },
     forecast: [
       {

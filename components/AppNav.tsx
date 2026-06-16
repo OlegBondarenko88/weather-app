@@ -1,11 +1,11 @@
 'use client';
 
-import { ROUTES } from '@/app/config/constants';
+import { ROUTES } from '@/config/constants';
 import { WeatherAppIcon } from '@/components/icons/WeatherAppIcon';
 import { isActiveNavLink } from '@/helpers/helpers';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { getLocale } from '@/app/locale/locale';
+import { getLocale } from '@/locale/locale';
 
 export function AppNav() {
   const pathname = usePathname();

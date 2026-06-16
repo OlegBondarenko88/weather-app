@@ -4,6 +4,9 @@ export type CurrentWeather = {
   condition: string;
   humidity: number;
   windSpeed: number;
+  uvIndex: number;
+  sunrise: string;
+  sunset: string;
 };
 
 export type ForecastDay = {

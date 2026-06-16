@@ -1,4 +1,4 @@
-import { getLocale } from '@/app/locale/locale';
+import { getLocale } from '@/locale/locale';
 import { getConditionEmoji, weatherConditionToKey } from '@/helpers/helpers';
 import type { WeatherData } from '@/types/weatherTypes';
 
@@ -10,7 +10,7 @@ const mobileCardClass =
   'w-full max-sm:min-h-[4.75rem] max-sm:justify-center sm:h-full';
 
 export function ForecastCard({ weather }: ForecastCardProps) {
-  const { forecast } = getLocale();
+  const { forecast, weatherConditions } = getLocale();
 
   return (
     <section className='win98-window w-full'>
@@ -20,6 +20,13 @@ export function ForecastCard({ weather }: ForecastCardProps) {
         <ul className='grid grid-cols-1 gap-stack-md sm:grid-cols-3'>
           {weather.forecast.map((day) => {
             const emoji = getConditionEmoji(day.condition);
+
+            const weatherConditionLabel =
+              weatherConditions[
+                weatherConditionToKey(
+                  day.condition
+                ) as keyof typeof weatherConditions
+              ];
 
             return (
               <li
@@ -33,13 +40,7 @@ export function ForecastCard({ weather }: ForecastCardProps) {
                   {emoji}
                 </p>
                 <p className='mt-inline-tight line-clamp-2 text-body font-bold leading-tight'>
-                  {
-                    forecast.weatherConditions[
-                      weatherConditionToKey(
-                        day.condition
-                      ) as keyof typeof forecast.weatherConditions
-                    ]
-                  }
+                  {weatherConditionLabel}
                 </p>
                 <p className='mt-inline-tight font-bold text-lead'>
                   {day.high}°{' '}

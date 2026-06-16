@@ -1,5 +1,5 @@
 import { CyclingWeatherIcon } from '@/components/icons/CyclingWeatherIcon';
-import { getLocale } from '@/app/locale/locale';
+import { getLocale } from '@/locale/locale';
 
 export function HomeHeader() {
   const { home } = getLocale();

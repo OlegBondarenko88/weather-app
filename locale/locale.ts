@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE } from '../config/constants';
+import { DEFAULT_LOCALE } from '@/config/constants';
 import { en_US } from './en_US';
 
 const locales = {

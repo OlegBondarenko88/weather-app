@@ -1,4 +1,4 @@
-import { getLocale } from '@/app/locale/locale';
+import { getLocale } from '@/locale/locale';
 
 type ErrorAlertProps = {
   message: string;

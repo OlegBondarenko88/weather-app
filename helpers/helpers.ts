@@ -1,4 +1,4 @@
-import { ROUTES } from '@/app/config/constants';
+import { ROUTES } from '@/config/constants';
 
 export function isActiveNavLink(pathname: string, href: string) {
   if (href === ROUTES.HOME) {

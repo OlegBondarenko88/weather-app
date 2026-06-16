@@ -1,7 +1,7 @@
 import { getConditionEmoji } from '@/helpers/helpers';
 import type { WeatherData } from '@/types/weatherTypes';
 import { StatBubble } from './StatBubble';
-import { getLocale } from '@/app/locale/locale';
+import { getLocale } from '@/locale/locale';
 
 type CurrentWeatherCardProps = {
   weather: WeatherData;
