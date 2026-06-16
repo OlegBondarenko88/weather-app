@@ -46,7 +46,7 @@ export const en_US = {
     thunderstorms: 'thunderstorms',
   },
 
-  weatherDetails: {
+  details: {
     title: 'Weather Details',
     statsTitle: '📊 Detailed stats',
     feelsLike: 'Feels like',

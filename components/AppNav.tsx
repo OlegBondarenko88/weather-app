@@ -14,7 +14,7 @@ export function AppNav() {
 
   const navLinks = [
     { href: ROUTES.HOME, label: navigation.home },
-    { href: ROUTES.WEATHER, label: navigation.details },
+    { href: ROUTES.DETAILS, label: navigation.details },
     { href: ROUTES.FAVORITES, label: navigation.favorites },
   ] as const;
 
