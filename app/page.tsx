@@ -1,5 +1,5 @@
 import { CitySearchForm } from '@/components/home/city-search-form';
-import { HomeHeader } from '@/components/home/home-header';
+import { HomeHeader } from '@/components/home/HomeHeader';
 import { PageContainer } from '@/components/PageContainer';
 
 export default function HomePage() {
