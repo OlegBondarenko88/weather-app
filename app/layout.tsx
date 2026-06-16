@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { AppNav } from '@/components/app-nav';
+import { AppNav } from '@/components/AppNav';
 import { nunito } from '@/lib/fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Weather Buddy',
+  title: 'Weather 98',
   description: 'Weather app for your daily needs',
 };
 
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={`${nunito.variable} h-full antialiased`}>
+    <html lang='en' className={`${nunito.variable} h-full`}>
       <body className='min-h-full flex flex-col'>
         <AppNav />
         <main className='flex flex-1 flex-col p-4 sm:p-6'>{children}</main>

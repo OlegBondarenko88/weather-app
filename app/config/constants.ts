@@ -1,4 +1,4 @@
-export const DEFAULT_LOCALE = 'en_US';
+export const DEFAULT_LOCALE = 'en';
 
 export const ROUTES = {
   HOME: '/',

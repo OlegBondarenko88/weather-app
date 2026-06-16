@@ -1,28 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #334155;
-  --sky: #7dd3fc;
-  --sun: #fde68a;
-  --coral: #fda4af;
-  --mint: #6ee7b7;
-  --lavender: #c4b5fd;
-  --border-subtle: rgb(226 232 240 / 0.8);
-  --surface-glass: rgb(255 255 255 / 0.6);
-  --surface-elevated: rgb(255 255 255 / 0.7);
-  --surface-muted: rgb(241 245 249 / 0.9);
-  --surface-input: rgb(248 250 252 / 0.8);
+  --background: #008080;
+  --foreground: #000000;
+  --sky: #00ffff;
+  --sun: #ffff00;
+  --coral: #ff8080;
+  --mint: #00ff80;
+  --lavender: #8080ff;
+  --border-subtle: #808080;
+  --surface-glass: #c0c0c0;
+  --surface-elevated: #c0c0c0;
+  --surface-muted: #c0c0c0;
+  --surface-input: #ffffff;
   --surface-focus: #ffffff;
-  --border-default: #e2e8f0;
-  --border-focus: #bae6fd;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-placeholder: #94a3b8;
-  --text-on-primary: #ffffff;
-  --primary: #475569;
-  --primary-hover: #64748b;
-  --accent-subtle: rgb(224 242 254 / 0.8);
+  --border-default: #808080;
+  --border-focus: #000080;
+  --text-secondary: #000000;
+  --text-muted: #000000;
+  --text-placeholder: #808080;
+  --text-on-primary: #000000;
+  --primary: #c0c0c0;
+  --primary-hover: #d4d4d4;
+  --accent-subtle: #000080;
+  --title-bar-start: #000080;
+  --title-bar-end: #1084d0;
+  --title-bar-text: #ffffff;
+  --win98-highlight: #000080;
+  --win98-shadow-dark: #404040;
+  --win98-shadow-light: #ffffff;
+  --win98-shadow-mid: #808080;
   --page-x: 1rem;
   --page-x-wide: 1.5rem;
   --page-y: 1rem;
@@ -33,15 +40,16 @@
   --card-y: 0.75rem;
   --control-x: 1rem;
   --control-y: 0.5rem;
-  --corner-card: 1rem;
-  --corner-panel: 1.5rem;
-  --corner-pill: 9999px;
-  --size-emoji: 1.875rem;
-  --size-display: 2.25rem;
-  --size-display-lg: 3rem;
-  --size-lead: 1.125rem;
-  --size-body: 1rem;
-  --size-caption: 0.875rem;
+  --corner-card: 0;
+  --corner-panel: 0;
+  --corner-pill: 0;
+  --size-title-year: 1.75rem;
+  --size-app-icon: 1.5rem;
+  --size-display: 1.75rem;
+  --size-display-lg: 2.25rem;
+  --size-lead: 1rem;
+  --size-body: 0.8125rem;
+  --size-caption: 0.75rem;
 }
 
 @theme inline {
@@ -86,16 +94,184 @@
   --text-lead: var(--size-lead);
   --text-body: var(--size-body);
   --text-caption: var(--size-caption);
-  --font-sans: var(--font-nunito);
+  --font-sans: Tahoma, "MS Sans Serif", Arial, sans-serif;
 }
 
 body {
-  background:
-    radial-gradient(circle at 15% 8%, rgb(224 242 254 / 50%), transparent 40%),
-    radial-gradient(circle at 85% 12%, rgb(254 249 195 / 35%), transparent 35%),
-    radial-gradient(circle at 50% 100%, rgb(237 233 254 / 30%), transparent 45%),
-    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(45deg, rgb(0 0 0 / 8%) 25%, transparent 25%),
+    linear-gradient(-45deg, rgb(0 0 0 / 8%) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgb(0 0 0 / 8%) 75%),
+    linear-gradient(-45deg, transparent 75%, rgb(0 0 0 / 8%) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
   background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-nunito), "Segoe UI", sans-serif;
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  font-size: var(--size-body);
+}
+
+.win98-window {
+  background: var(--surface-elevated);
+  border-top: 2px solid var(--win98-shadow-light);
+  border-left: 2px solid var(--win98-shadow-light);
+  border-bottom: 2px solid var(--win98-shadow-dark);
+  border-right: 2px solid var(--win98-shadow-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--win98-shadow-mid),
+    inset -1px -1px 0 #0a0a0a;
+}
+
+.win98-title-bar {
+  align-items: baseline;
+  background: linear-gradient(
+    90deg,
+    var(--title-bar-start) 0%,
+    var(--title-bar-end) 100%
+  );
+  color: var(--title-bar-text);
+  display: flex;
+  font-size: var(--size-body);
+  font-weight: 700;
+  gap: 0.125rem;
+  line-height: 1;
+  padding: 0.125rem 0.25rem;
+}
+
+.win98-app-icon {
+  display: block;
+  flex-shrink: 0;
+  height: var(--size-app-icon);
+  image-rendering: pixelated;
+  width: var(--size-app-icon);
+}
+
+.win98-title-year {
+  font-size: var(--size-title-year);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.win98-window-body {
+  padding: var(--card-x);
+}
+
+.win98-raised {
+  background: var(--primary);
+  border-top: 2px solid var(--win98-shadow-light);
+  border-left: 2px solid var(--win98-shadow-light);
+  border-bottom: 2px solid var(--win98-shadow-dark);
+  border-right: 2px solid var(--win98-shadow-dark);
+  box-shadow:
+    inset -1px -1px 0 var(--win98-shadow-mid),
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.win98-raised:active {
+  border-top: 2px solid var(--win98-shadow-dark);
+  border-left: 2px solid var(--win98-shadow-dark);
+  border-bottom: 2px solid var(--win98-shadow-light);
+  border-right: 2px solid var(--win98-shadow-light);
+  box-shadow:
+    inset 1px 1px 0 var(--win98-shadow-mid),
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.win98-sunken {
+  background: var(--surface-input);
+  border-top: 2px solid var(--win98-shadow-dark);
+  border-left: 2px solid var(--win98-shadow-dark);
+  border-bottom: 2px solid var(--win98-shadow-light);
+  border-right: 2px solid var(--win98-shadow-light);
+  box-shadow:
+    inset 1px 1px 0 var(--win98-shadow-mid),
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.win98-input {
+  background: var(--surface-input);
+  border-top: 2px solid var(--win98-shadow-dark);
+  border-left: 2px solid var(--win98-shadow-dark);
+  border-bottom: 2px solid var(--win98-shadow-light);
+  border-right: 2px solid var(--win98-shadow-light);
+  box-shadow:
+    inset 1px 1px 0 var(--win98-shadow-mid),
+    inset -1px -1px 0 #dfdfdf;
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: var(--size-body);
+  outline: none;
+  padding: 0.25rem 0.375rem;
+}
+
+.win98-input:focus {
+  outline: 1px dotted var(--foreground);
+  outline-offset: -4px;
+}
+
+.win98-button {
+  background: var(--primary);
+  border-top: 2px solid var(--win98-shadow-light);
+  border-left: 2px solid var(--win98-shadow-light);
+  border-bottom: 2px solid var(--win98-shadow-dark);
+  border-right: 2px solid var(--win98-shadow-dark);
+  box-shadow:
+    inset -1px -1px 0 var(--win98-shadow-mid),
+    inset 1px 1px 0 #dfdfdf;
+  color: var(--foreground);
+  cursor: default;
+  font-family: inherit;
+  font-size: var(--size-body);
+  min-width: 4.75rem;
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+}
+
+.win98-button:active {
+  border-top: 2px solid var(--win98-shadow-dark);
+  border-left: 2px solid var(--win98-shadow-dark);
+  border-bottom: 2px solid var(--win98-shadow-light);
+  border-right: 2px solid var(--win98-shadow-light);
+  box-shadow:
+    inset 1px 1px 0 var(--win98-shadow-mid),
+    inset -1px -1px 0 #dfdfdf;
+  padding: 0.3125rem 0.6875rem 0.1875rem 0.8125rem;
+}
+
+.win98-link {
+  background: var(--primary);
+  border-top: 2px solid var(--win98-shadow-light);
+  border-left: 2px solid var(--win98-shadow-light);
+  border-bottom: 2px solid var(--win98-shadow-dark);
+  border-right: 2px solid var(--win98-shadow-dark);
+  box-shadow:
+    inset -1px -1px 0 var(--win98-shadow-mid),
+    inset 1px 1px 0 #dfdfdf;
+  color: var(--foreground);
+  display: inline-block;
+  font-size: var(--size-body);
+  padding: 0.25rem 0.625rem;
+  position: relative;
+  text-decoration: none;
+}
+
+.win98-link:active {
+  border-top: 2px solid var(--win98-shadow-dark);
+  border-left: 2px solid var(--win98-shadow-dark);
+  border-bottom: 2px solid var(--win98-shadow-light);
+  border-right: 2px solid var(--win98-shadow-light);
+  box-shadow:
+    inset 1px 1px 0 var(--win98-shadow-mid),
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.win98-link-active::after,
+.win98-link[aria-current='page']::after {
+  border: 1px dotted var(--foreground);
+  content: '';
+  inset: 3px;
+  pointer-events: none;
+  position: absolute;
 }

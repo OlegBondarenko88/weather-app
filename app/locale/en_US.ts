@@ -1,13 +1,15 @@
-export const en_US = {
+export const en = {
   navigation: {
-    navTitle: '☀️ Weather Buddy',
+    navTitle: 'Weather',
+    navTitleYear: '98',
     home: '🏠 Home',
     details: '🌦️ Weather Details',
     favorites: '⭐ Favorites',
   },
 
   home: {
-    title: 'Happy Weather Corner',
+    title: 'Weather',
+    titleYear: '98',
     subtitle: "Pick a city and let's see if you need shades or soup today!",
   },
 
