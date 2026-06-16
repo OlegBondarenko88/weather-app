@@ -12,11 +12,13 @@
   --surface-glass: rgb(255 255 255 / 0.6);
   --surface-muted: rgb(241 245 249 / 0.9);
   --text-secondary: #475569;
+  --text-muted: #64748b;
   --accent-subtle: rgb(224 242 254 / 0.8);
   --page-x: 1rem;
   --page-x-wide: 1.5rem;
   --page-y: 1rem;
   --inline-tight: 0.5rem;
+  --stack-md: 0.75rem;
   --card-x: 1rem;
   --card-y: 0.75rem;
   --control-x: 1rem;
@@ -24,6 +26,10 @@
   --corner-card: 1rem;
   --corner-panel: 1.5rem;
   --corner-pill: 9999px;
+  --size-emoji: 1.875rem;
+  --size-display: 2.25rem;
+  --size-display-lg: 3rem;
+  --size-lead: 1.125rem;
 }
 
 @theme inline {
@@ -38,11 +44,13 @@
   --color-surface-glass: var(--surface-glass);
   --color-surface-muted: var(--surface-muted);
   --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
   --color-accent-subtle: var(--accent-subtle);
   --spacing-page-x: var(--page-x);
   --spacing-page-x-wide: var(--page-x-wide);
   --spacing-page-y: var(--page-y);
   --spacing-inline-tight: var(--inline-tight);
+  --spacing-stack-md: var(--stack-md);
   --spacing-card-x: var(--card-x);
   --spacing-card-y: var(--card-y);
   --spacing-control-x: var(--control-x);
@@ -50,6 +58,10 @@
   --radius-card: var(--corner-card);
   --radius-panel: var(--corner-panel);
   --radius-pill: var(--corner-pill);
+  --text-emoji: var(--size-emoji);
+  --text-display: var(--size-display);
+  --text-display-lg: var(--size-display-lg);
+  --text-lead: var(--size-lead);
   --font-sans: var(--font-nunito);
 }
 

@@ -1,3 +1,10 @@
+import { HomeHeader } from '@/components/home/home-header';
+import { PageContainer } from '@/components/page-container';
+
 export default function HomePage() {
-  return <h1>Home Page</h1>;
+  return (
+    <PageContainer>
+      <HomeHeader />
+    </PageContainer>
+  );
 }
