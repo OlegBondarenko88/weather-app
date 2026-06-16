@@ -1,4 +1,4 @@
-import type { WeatherData } from '../lib/weather/types';
+import type { WeatherData } from '../types/weatherTypes';
 
 export const DEFAULT_CITY = 'Kyiv';
 

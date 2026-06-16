@@ -1,5 +1,5 @@
-import { getConditionEmoji } from '@/lib/weather/emoji';
-import type { WeatherData } from '@/lib/weather/types';
+import { getConditionEmoji } from '@/helpers/helpers';
+import type { WeatherData } from '@/types/weatherTypes';
 import { StatBubble } from './StatBubble';
 import { getLocale } from '@/app/locale/locale';
 

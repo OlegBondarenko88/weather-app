@@ -4,6 +4,7 @@ import { ErrorAlert } from '@/components/home/ErrorAlert';
 import { PageContainer } from '@/components/PageContainer';
 import { CurrentWeatherCard } from '@/components/home/CurrentWeatherCard';
 import { getDefaultMockWeather } from '@/mocks/mocks';
+import { ForecastCard } from '@/components/home/ForecastCard';
 
 export default function HomePage() {
   const error = true;
@@ -18,7 +19,7 @@ export default function HomePage() {
       <CitySearchForm />
       {error && <ErrorAlert message={errorMessage} />}
       <CurrentWeatherCard weather={weather} />
-      {/* <ForecastCard weather={weather} /> */}
+      <ForecastCard weather={weather} />
     </PageContainer>
   );
 }

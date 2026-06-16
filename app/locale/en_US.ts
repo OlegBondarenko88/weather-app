@@ -1,4 +1,4 @@
-export const en = {
+export const en_US = {
   navigation: {
     navTitle: 'Weather',
     navTitleYear: '98',
@@ -28,5 +28,20 @@ export const en = {
     feelsLike: 'Feels like',
     humidity: 'Humidity',
     wind: 'Wind',
+  },
+
+  forecast: {
+    title: '📅 3-Day Forecast',
+    weatherConditions: {
+      sunny: 'sunny',
+      mostlySunny: 'mostly sunny',
+      clear: 'clear',
+      partlyCloudy: 'partly cloudy',
+      cloudy: 'cloudy',
+      overcast: 'overcast',
+      humid: 'humid',
+      lightRain: 'light rain',
+      thunderstorms: 'thunderstorms',
+    },
   },
 };

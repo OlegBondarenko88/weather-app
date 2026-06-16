@@ -1,8 +1,8 @@
 import { DEFAULT_LOCALE } from '../config/constants';
-import { en } from './en_US';
+import { en_US } from './en_US';
 
 const locales = {
-  en,
+  en_US,
 } as const;
 
 export function getLocale(locale: string = DEFAULT_LOCALE) {
