@@ -47,6 +47,8 @@ export const en_US = {
   },
 
   details: {
+    empty: 'No city selected, please select a city on Home to view details.',
+    goHome: '🏠 Go to Home',
     title: 'Weather Details',
     statsTitle: '📊 Detailed stats',
     feelsLike: 'Feels like',

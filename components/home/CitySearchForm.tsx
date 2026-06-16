@@ -14,7 +14,7 @@ export function CitySearchForm() {
             placeholder={citySearchForm.placeholder}
             className='win98-input flex-1'
           />
-          <button type='submit' className='win98-button'>
+          <button type='button' className='win98-button'>
             {citySearchForm.button}
           </button>
         </div>

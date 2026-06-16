@@ -147,6 +147,14 @@ body {
   width: var(--size-app-icon);
 }
 
+.win98-inline-icon {
+  display: block;
+  flex-shrink: 0;
+  height: 16px;
+  image-rendering: pixelated;
+  width: 16px;
+}
+
 .win98-title-year {
   font-size: var(--size-title-year);
   font-weight: 900;
@@ -227,6 +235,7 @@ body {
   min-width: 4.75rem;
   padding: 0.25rem 0.75rem;
   text-align: center;
+  cursor: pointer;
 }
 
 .win98-button:active {
