@@ -10,15 +10,25 @@
   --lavender: #c4b5fd;
   --border-subtle: rgb(226 232 240 / 0.8);
   --surface-glass: rgb(255 255 255 / 0.6);
+  --surface-elevated: rgb(255 255 255 / 0.7);
   --surface-muted: rgb(241 245 249 / 0.9);
+  --surface-input: rgb(248 250 252 / 0.8);
+  --surface-focus: #ffffff;
+  --border-default: #e2e8f0;
+  --border-focus: #bae6fd;
   --text-secondary: #475569;
   --text-muted: #64748b;
+  --text-placeholder: #94a3b8;
+  --text-on-primary: #ffffff;
+  --primary: #475569;
+  --primary-hover: #64748b;
   --accent-subtle: rgb(224 242 254 / 0.8);
   --page-x: 1rem;
   --page-x-wide: 1.5rem;
   --page-y: 1rem;
   --inline-tight: 0.5rem;
   --stack-md: 0.75rem;
+  --panel-wide: 1.25rem;
   --card-x: 1rem;
   --card-y: 0.75rem;
   --control-x: 1rem;
@@ -30,6 +40,8 @@
   --size-display: 2.25rem;
   --size-display-lg: 3rem;
   --size-lead: 1.125rem;
+  --size-body: 1rem;
+  --size-caption: 0.875rem;
 }
 
 @theme inline {
@@ -42,15 +54,25 @@
   --color-lavender: var(--lavender);
   --color-border-subtle: var(--border-subtle);
   --color-surface-glass: var(--surface-glass);
+  --color-surface-elevated: var(--surface-elevated);
   --color-surface-muted: var(--surface-muted);
+  --color-surface-input: var(--surface-input);
+  --color-surface-focus: var(--surface-focus);
+  --color-border-default: var(--border-default);
+  --color-border-focus: var(--border-focus);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
+  --color-placeholder: var(--text-placeholder);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--text-on-primary);
   --color-accent-subtle: var(--accent-subtle);
   --spacing-page-x: var(--page-x);
   --spacing-page-x-wide: var(--page-x-wide);
   --spacing-page-y: var(--page-y);
   --spacing-inline-tight: var(--inline-tight);
   --spacing-stack-md: var(--stack-md);
+  --spacing-panel-wide: var(--panel-wide);
   --spacing-card-x: var(--card-x);
   --spacing-card-y: var(--card-y);
   --spacing-control-x: var(--control-x);
@@ -62,6 +84,8 @@
   --text-display: var(--size-display);
   --text-display-lg: var(--size-display-lg);
   --text-lead: var(--size-lead);
+  --text-body: var(--size-body);
+  --text-caption: var(--size-caption);
   --font-sans: var(--font-nunito);
 }
 
