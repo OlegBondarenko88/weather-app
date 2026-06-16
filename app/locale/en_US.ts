@@ -18,4 +18,8 @@ export const en = {
     placeholder: 'Try Kyiv, London, Tokyo...',
     button: 'Go! 🚀',
   },
+
+  error: {
+    title: '⚠️ Error',
+  },
 };

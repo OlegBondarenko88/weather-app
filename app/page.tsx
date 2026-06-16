@@ -1,16 +1,20 @@
 import { CitySearchForm } from '@/components/home/CitySearchForm';
 import { HomeHeader } from '@/components/home/HomeHeader';
+import { ErrorAlert } from '@/components/home/ErrorAlert';
 import { PageContainer } from '@/components/PageContainer';
 
 export default function HomePage() {
+  const error = true;
+
+  const errorMessage = 'Error fetching weather data';
+
+  const weather = getDefaultMockWeather();
+
   return (
     <PageContainer>
       <HomeHeader />
       <CitySearchForm />
-
-      {/* {error ? <WeatherErrorAlert message={error} /> : null} */}
-
-      {/* <CurrentWeatherCard weather={weather} /> */}
+      {error && <ErrorAlert message={errorMessage} />}
       {/* <ForecastCard weather={weather} /> */}
     </PageContainer>
   );
