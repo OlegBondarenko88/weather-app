@@ -22,4 +22,11 @@ export const en = {
   error: {
     title: '⚠️ Error',
   },
+
+  currentWeather: {
+    weather: 'Weather',
+    feelsLike: 'Feels like',
+    humidity: 'Humidity',
+    wind: 'Wind',
+  },
 };
