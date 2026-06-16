@@ -1,3 +1,10 @@
+import { FavoritesList } from '@/components/favorites/FavoritesList';
+import { PageContainer } from '@/components/PageContainer';
+
 export default function FavoritesPage() {
-  return <h1>Favorites Page</h1>;
+  return (
+    <PageContainer>
+      <FavoritesList />
+    </PageContainer>
+  );
 }
