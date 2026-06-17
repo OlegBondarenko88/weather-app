@@ -5,12 +5,22 @@ import { getWeatherByCoordinatesAction } from '@/api/actions';
 import type { CityResult } from '@/api/api.types';
 import { useWeatherStore } from '@/store/useWeatherStore';
 
-export async function fetchWeatherForCity(city: CityResult) {
+type FetchWeatherOptions = {
+  background?: boolean;
+};
+
+export async function fetchWeatherForCity(
+  city: CityResult,
+  options: FetchWeatherOptions = {}
+) {
+  const { background = false } = options;
   const { setIsLoading, setWeatherError, setWeather } =
     useWeatherStore.getState();
 
-  setIsLoading(true);
-  setWeatherError(null);
+  if (!background) {
+    setIsLoading(true);
+    setWeatherError(null);
+  }
 
   const weatherData = await getWeatherByCoordinatesAction(
     city.latitude,
@@ -19,13 +29,19 @@ export async function fetchWeatherForCity(city: CityResult) {
   );
 
   if (!weatherData.ok) {
-    setWeatherError(weatherData.reason ?? 'api_error');
-    setIsLoading(false);
+    if (!background) {
+      setWeatherError(weatherData.reason ?? 'api_error');
+      setIsLoading(false);
+    }
+
     return;
   }
 
   setWeather(weatherData.data);
-  setIsLoading(false);
+
+  if (!background) {
+    setIsLoading(false);
+  }
 }
 
 export const useFetchWeather = () => {

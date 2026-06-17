@@ -12,6 +12,8 @@ export const CACHE_TAGS = {
   WEATHER: 'weather',
 };
 
+export const WEATHER_REFRESH_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
+
 export const STORAGE_KEYS = {
   SELECTED_CITY: 'weather-app:selected-city',
 } as const;
