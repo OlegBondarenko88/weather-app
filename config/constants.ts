@@ -11,3 +11,7 @@ export const ROUTES = {
 export const CACHE_TAGS = {
   WEATHER: 'weather',
 };
+
+export const STORAGE_KEYS = {
+  SELECTED_CITY: 'weather-app:selected-city',
+} as const;

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getLocale } from '@/locale/locale';
 import { useFetchWeather } from '@/hooks/useFetchWeather';
+import { useRestoreSavedCity } from '@/hooks/useRestoreSavedCity';
 
 export function AppNav() {
   const pathname = usePathname();
@@ -18,6 +19,7 @@ export function AppNav() {
     { href: ROUTES.FAVORITES, label: navigation.favorites },
   ] as const;
 
+  useRestoreSavedCity();
   useFetchWeather();
 
   return (

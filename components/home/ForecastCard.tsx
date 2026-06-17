@@ -13,8 +13,9 @@ const mobileCardClass =
 
 export function ForecastCard() {
   const weather = useWeatherStore((state) => state.weather);
+  const isLoading = useWeatherStore((state) => state.isLoading);
 
-  if (!weather || !weather.forecast) {
+  if (!weather || !weather.forecast || isLoading) {
     return null;
   }
 

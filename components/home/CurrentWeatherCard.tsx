@@ -15,8 +15,9 @@ const mobileCardClass =
 export function CurrentWeatherCard() {
   const weather = useWeatherStore((state) => state.weather);
   const city = useWeatherStore((state) => state.selectedCity);
+  const isLoading = useWeatherStore((state) => state.isLoading);
 
-  if (!weather || !city) {
+  if (!weather || !city || isLoading) {
     return null;
   }
 
