@@ -17,6 +17,9 @@ export const en_US = {
     label: '🔍 Where are we checking the vibes?',
     placeholder: 'Try Kyiv, London, Tokyo...',
     button: 'Go! 🚀',
+    latinOnlyError: 'Use Latin letters only (A-Z).',
+    emptyError: 'City not found',
+    searching: 'Searching cities...',
   },
 
   searching: {

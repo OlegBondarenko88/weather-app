@@ -1,35 +1,31 @@
 'use server';
 
 import { mapForecastData } from '@/helpers/helpers';
-import { getCachedCity, getCachedCurrentWeatherByLocation } from './api';
+import { getCachedCurrentWeatherByLocation, getCitiesByName } from './api';
 import {
+  CitiesByNameResponse,
   DailyData,
   ERROR_REASONS,
   WeatherMappedData,
   WeatherMappedDataResponse,
 } from './api.types';
 
-export async function getWeatherByCityNameAction(
+export const getCitiesByNameAction = async (
   cityName: string
-): Promise<WeatherMappedDataResponse> {
+): Promise<CitiesByNameResponse> => {
   const normalizedCityName = cityName.trim().toLowerCase();
 
   if (!normalizedCityName) {
     return { ok: false, data: null, reason: ERROR_REASONS.NOT_FOUND };
   }
 
-  const cityData = await getCachedCity(normalizedCityName);
+  return await getCitiesByName(normalizedCityName);
+};
 
-  if (!cityData.ok) {
-    return { ok: false, data: null, reason: cityData.reason };
-  }
-
-  if (!cityData.data) {
-    return { ok: false, data: null, reason: ERROR_REASONS.NOT_FOUND };
-  }
-
-  const { latitude, longitude } = cityData.data;
-
+export const getWeatherByCoordinatesAction = async (
+  latitude: number,
+  longitude: number
+): Promise<WeatherMappedDataResponse> => {
   const weatherResponse = await getCachedCurrentWeatherByLocation(
     latitude,
     longitude
@@ -46,7 +42,6 @@ export async function getWeatherByCityNameAction(
   }
 
   const currentWeather: WeatherMappedData = {
-    city: cityData.data.name,
     temp: weatherData.current?.temperature_2m,
     apparentTemperature: weatherData.current?.apparent_temperature,
     humidity: weatherData.current?.relative_humidity_2m,
@@ -59,4 +54,4 @@ export async function getWeatherByCityNameAction(
   };
 
   return { ok: true, data: currentWeather };
-}
+};

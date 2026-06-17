@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import {
-  CityResultResponse,
+  CitiesByNameResponse,
   ERROR_REASONS,
   WeatherResultResponse,
 } from './api.types';
@@ -10,34 +10,25 @@ const CACHE_TTL_SECONDS = 600; // 10 minutes
 const GEOCODING_API_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_API_URL = 'https://api.open-meteo.com/v1/forecast';
 
-export const getCachedCity = unstable_cache(
-  async (normalizedCity: string): Promise<CityResultResponse> => {
-    const searchUrl = new URL(GEOCODING_API_URL);
-    searchUrl.searchParams.set('name', normalizedCity);
-    searchUrl.searchParams.set('count', '1');
-    searchUrl.searchParams.set('format', 'json');
+export const getCitiesByName = async (
+  normalizedCity: string
+): Promise<CitiesByNameResponse> => {
+  const searchUrl = new URL(GEOCODING_API_URL);
+  searchUrl.searchParams.set('name', normalizedCity);
+  searchUrl.searchParams.set('count', '10');
+  searchUrl.searchParams.set('format', 'json');
 
-    const searchResponse = await fetch(searchUrl);
+  const searchResponse = await fetch(searchUrl);
 
-    if (!searchResponse.ok) {
-      return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
-    }
-
-    const searchResult = await searchResponse.json();
-    const cityResult = searchResult.results?.[0] ?? null;
-
-    if (!cityResult) {
-      return { ok: false, data: null, reason: ERROR_REASONS.NOT_FOUND };
-    }
-
-    return { ok: true, data: cityResult };
-  },
-  [CACHE_TAGS.CITY],
-  {
-    revalidate: CACHE_TTL_SECONDS,
-    tags: [CACHE_TAGS.CITY],
+  if (!searchResponse.ok) {
+    return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
   }
-);
+
+  const searchResult = await searchResponse.json();
+  const cityResults = searchResult.results ?? null;
+
+  return { ok: true, data: cityResults };
+};
 
 export const getCachedCurrentWeatherByLocation = unstable_cache(
   async (

@@ -1,34 +1,24 @@
 import { create } from 'zustand';
-import { ForecastDay, WeatherMappedData } from '@/api/api.types';
+import { CityResult, WeatherMappedData } from '@/api/api.types';
 
 interface WeatherState {
-  selectedCity: string;
-  isSearching: boolean;
-  searchError: string | null;
+  selectedCity: CityResult | null;
+  weatherError: string | null;
   weather: WeatherMappedData | null;
-  forecast: ForecastDay[] | null;
   isLoading: boolean;
-  fetchError: string | null;
-  setFetchError: (fetchError: string | null) => void;
-  setIsLoading: (isLoading: boolean) => void;
-  setSelectedCity: (city: string) => void;
-  setIsSearching: (isSearching: boolean) => void;
-  setSearchError: (searchError: string | null) => void;
+  setSelectedCity: (city: CityResult | null) => void;
+  setWeatherError: (weatherError: string | null) => void;
   setWeather: (weather: WeatherMappedData | null) => void;
+  setIsLoading: (isLoading: boolean) => void;
 }
 
 export const useWeatherStore = create<WeatherState>((set) => ({
-  selectedCity: '',
-  isSearching: false,
-  searchError: null,
+  selectedCity: null,
   weather: null,
-  forecast: null,
   isLoading: false,
-  fetchError: null,
-  setFetchError: (fetchError: string | null) => set({ fetchError }),
-  setIsLoading: (isLoading: boolean) => set({ isLoading }),
-  setSelectedCity: (selectedCity) => set({ selectedCity }),
-  setIsSearching: (isSearching: boolean) => set({ isSearching }),
-  setSearchError: (searchError: string | null) => set({ searchError }),
+  weatherError: null,
+  setSelectedCity: (selectedCity: CityResult | null) => set({ selectedCity }),
+  setWeatherError: (weatherError: string | null) => set({ weatherError }),
   setWeather: (weather: WeatherMappedData | null) => set({ weather: weather }),
+  setIsLoading: (isLoading: boolean) => set({ isLoading }),
 }));

@@ -238,7 +238,7 @@ body {
   cursor: pointer;
 }
 
-.win98-button:active {
+.win98-button:active:not(:disabled) {
   border-top: 2px solid var(--win98-shadow-dark);
   border-left: 2px solid var(--win98-shadow-dark);
   border-bottom: 2px solid var(--win98-shadow-light);
@@ -247,6 +247,15 @@ body {
     inset 1px 1px 0 var(--win98-shadow-mid),
     inset -1px -1px 0 #dfdfdf;
   padding: 0.3125rem 0.6875rem 0.1875rem 0.8125rem;
+}
+
+.win98-button:disabled {
+  background: var(--primary);
+  border-color: var(--win98-shadow-light);
+  box-shadow: none;
+  color: var(--win98-shadow-mid);
+  cursor: not-allowed;
+  text-shadow: 1px 1px 0 var(--win98-shadow-light);
 }
 
 .win98-link {

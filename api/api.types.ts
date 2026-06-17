@@ -43,6 +43,10 @@ export interface BaseResponse {
   reason?: ERROR_REASONS;
 }
 
+export interface CitiesByNameResponse extends BaseResponse {
+  data: CityResult[] | null;
+}
+
 export interface CityResultResponse extends BaseResponse {
   data: CityResult | null;
 }
@@ -84,7 +88,6 @@ export interface WeatherResultResponse extends BaseResponse {
 }
 
 export interface WeatherMappedData {
-  city: string;
   temp: number;
   apparentTemperature: number;
   weatherCode: number;
