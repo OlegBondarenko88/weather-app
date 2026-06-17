@@ -6,8 +6,6 @@ import { isActiveNavLink } from '@/helpers/helpers';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getLocale } from '@/locale/locale';
-import { useFetchWeather } from '@/hooks/useFetchWeather';
-import { useRestoreSavedCity } from '@/hooks/useRestoreSavedCity';
 
 export function AppNav() {
   const pathname = usePathname();
@@ -18,9 +16,6 @@ export function AppNav() {
     { href: ROUTES.DETAILS, label: navigation.details },
     { href: ROUTES.FAVORITES, label: navigation.favorites },
   ] as const;
-
-  useRestoreSavedCity();
-  useFetchWeather();
 
   return (
     <nav className='win98-window mx-page-x mt-page-y px-card-x py-card-y sm:mx-page-x-wide'>

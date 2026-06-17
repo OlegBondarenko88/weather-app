@@ -5,26 +5,22 @@ import { DetailsStats } from '@/components/details/DetailsStats';
 import { DetailsSummary } from '@/components/details/DetailsSummary';
 import { Recommendations } from '@/components/details/Recommendations';
 import { ForecastCard } from '@/components/home/ForecastCard';
+import { WeatherStatus } from '@/components/home/WeatherStatus';
 import { PageContainer } from '@/components/PageContainer';
-import { getWeatherByCityNameAction } from '@/api/actions';
-import { WeatherMappedData } from '@/api/api.types';
-import { startTransition, useEffect, useState } from 'react';
+import { useWeatherStore } from '@/store/useWeatherStore';
 
 export default function DetailsPage() {
-  const [weather, setWeather] = useState<WeatherMappedData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const weather = useWeatherStore((state) => state.weather);
+  const isLoading = useWeatherStore((state) => state.isLoading);
+  const weatherError = useWeatherStore((state) => state.weatherError);
 
-  useEffect(() => {
-    startTransition(async () => {
-      const weatherData = await getWeatherByCityNameAction('Kyiv');
-      if (!weatherData.ok) {
-        setError(weatherData.reason ?? null);
-        return;
-      }
-
-      setWeather(weatherData.data);
-    });
-  }, []);
+  if (isLoading || weatherError) {
+    return (
+      <PageContainer>
+        <WeatherStatus />
+      </PageContainer>
+    );
+  }
 
   if (!weather) {
     return (
@@ -39,7 +35,7 @@ export default function DetailsPage() {
       <DetailsSummary weather={weather} />
       <DetailsStats weather={weather} />
       <Recommendations weather={weather} />
-      <ForecastCard weather={weather} />
+      <ForecastCard />
     </PageContainer>
   );
 }

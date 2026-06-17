@@ -1,9 +1,14 @@
 'use server';
 
 import { mapForecastData } from '@/helpers/helpers';
-import { getCachedCurrentWeatherByLocation, getCitiesByName } from './api';
+import {
+  getCachedCurrentWeatherByLocation,
+  getCitiesByName,
+  getCityByCoordinates,
+} from './api';
 import {
   CitiesByNameResponse,
+  CityResultResponse,
   DailyData,
   ERROR_REASONS,
   WeatherMappedData,
@@ -20,6 +25,25 @@ export const getCitiesByNameAction = async (
   }
 
   return await getCitiesByName(normalizedCityName);
+};
+
+export const getCityByCoordinatesAction = async (
+  latitude: number,
+  longitude: number
+): Promise<CityResultResponse> => {
+  const cityResponse = await getCityByCoordinates(latitude, longitude);
+
+  if (!cityResponse.ok) {
+    return { ok: false, data: null, reason: cityResponse.reason };
+  }
+
+  const city = cityResponse.data?.[0] ?? null;
+
+  if (!city) {
+    return { ok: false, data: null, reason: ERROR_REASONS.NOT_FOUND };
+  }
+
+  return { ok: true, data: city };
 };
 
 export const getWeatherByCoordinatesAction = async (

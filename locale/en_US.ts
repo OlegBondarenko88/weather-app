@@ -29,6 +29,13 @@ export const en_US = {
     retry: 'Try again 🔄',
   },
 
+  locationConfirm: {
+    title: '📍 Location check',
+    message: 'Is your city {city}?',
+    confirm: 'Yes',
+    deny: 'No',
+  },
+
   currentWeather: {
     date: 'Date',
     weather: 'Weather',

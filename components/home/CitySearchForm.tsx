@@ -4,10 +4,10 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   getCitiesByNameAction,
-  getWeatherByCoordinatesAction,
 } from '@/api/actions';
 import { CityResult } from '@/api/api.types';
 import { hasOnlyLatinCharacters } from '@/helpers/validation';
+import { saveSelectedCity } from '@/helpers/selectedCityStorage';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { getLocale } from '@/locale/locale';
 import { useWeatherStore } from '@/store/useWeatherStore';
@@ -27,10 +27,7 @@ export function CitySearchForm() {
   const cityForWeatherRef = useRef<CityResult | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isCitiesLoading, setIsCitiesLoading] = useState(false);
-  const setWeather = useWeatherStore((state) => state.setWeather);
-  const setIsLoading = useWeatherStore((state) => state.setIsLoading);
   const [citiesError, setCitiesError] = useState<string | null>(null);
-  const setWeatherError = useWeatherStore((state) => state.setWeatherError);
   const setSelectedCity = useWeatherStore((state) => state.setSelectedCity);
   const debouncedValue = useDebouncedValue(searchValue, SEARCH_DEBOUNCE_MS);
   const [cityForWeather, setCityForWeather] = useState<CityResult | null>(null);
@@ -138,7 +135,7 @@ export function CitySearchForm() {
     setIsCitiesLoading(true);
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!cityForWeather) {
@@ -146,27 +143,12 @@ export function CitySearchForm() {
     }
 
     searchRequestId.current += 1;
-    setIsLoading(true);
+    saveSelectedCity(cityForWeather);
     setSelectedCity(cityForWeather);
     setCities([]);
     setCitiesError(null);
     setIsCitiesLoading(false);
     setIsDropdownOpen(false);
-
-    const weatherData = await getWeatherByCoordinatesAction(
-      cityForWeather.latitude,
-      cityForWeather.longitude,
-      cityForWeather.timezone
-    );
-
-    if (!weatherData.ok) {
-      setWeatherError(weatherData.reason ?? 'api_error');
-      setIsLoading(false);
-      return;
-    }
-
-    setWeather(weatherData.data);
-    setIsLoading(false);
   };
 
   useEffect(() => {
