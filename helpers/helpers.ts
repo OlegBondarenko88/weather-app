@@ -40,24 +40,51 @@ const WMO_TO_CONDITION: Record<number, string> = {
   99: 'Thunderstorms',
 };
 
+const CONDITION_TO_EMOJI: Record<string, string> = {
+  sunny: '☀️',
+  mostlySunny: '🌞',
+  clear: '🌤️',
+  partlyCloudy: '⛅',
+  cloudy: '☁️',
+  overcast: '🌥️',
+  fog: '🌫️',
+  humid: '💧',
+  lightRain: '🌧️',
+  rain: '🌧️',
+  snow: '❄️',
+  thunderstorms: '⛈️',
+};
+
+export function weatherConditionToKey(condition: string): string {
+  const words = condition
+    .trim()
+    .toLowerCase()
+    .split(/[\s_-]+/)
+    .filter(Boolean);
+
+  if (!words.length) {
+    return '';
+  }
+
+  return words
+    .map((word, index) =>
+      index === 0 ? word : `${word.charAt(0).toUpperCase()}${word.slice(1)}`
+    )
+    .join('');
+}
+
+export function weatherCodeToConditionKey(code: number): string {
+  return weatherConditionToKey(weatherCodeToCondition(code));
+}
+
 export function weatherCodeToCondition(code: number): string {
   return WMO_TO_CONDITION[code] ?? 'Cloudy';
 }
 
 export function getConditionEmoji(weatherCode: number): string {
-  const conditionEmoji: Record<string, string> = {
-    sunny: '☀️',
-    mostlySunny: '🌞',
-    clear: '🌤️',
-    partlyCloudy: '⛅',
-    cloudy: '☁️',
-    overcast: '🌥️',
-    humid: '💧',
-    lightRain: '🌧️',
-    thunderstorms: '⛈️',
-  };
+  const conditionKey = weatherCodeToConditionKey(weatherCode);
 
-  return conditionEmoji[weatherCodeToCondition(weatherCode)] ?? '🌈';
+  return CONDITION_TO_EMOJI[conditionKey] ?? '🌈';
 }
 
 export type WeatherRecommendationKey =
@@ -79,7 +106,7 @@ export function getWeatherRecommendationKeys(
   current: WeatherMappedData
 ): WeatherRecommendationKey[] {
   const keys: WeatherRecommendationKey[] = [];
-  const conditionKey = weatherCodeToCondition(current.weatherCode);
+  const conditionKey = weatherCodeToConditionKey(current.weatherCode);
 
   if (current.apparentTemperature <= 10) {
     keys.push('wearJacket');
@@ -124,12 +151,69 @@ export function getWeatherRecommendationKeys(
   return [...new Set(keys)];
 }
 
-export const mapForecastData = (daily: DailyData): ForecastDay[] => {
-  return daily.time.map((time, index) => ({
-    date: time,
-    tempMax: daily.temperature_2m_max[index],
-    tempMin: daily.temperature_2m_min[index],
-    weatherCode: daily.weather_code[index],
-    uvIndexMax: daily.uv_index_max[index],
-  }));
+export function getUserTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+export function formatCurrentDate(timeZone: string): string {
+  return new Intl.DateTimeFormat(undefined, {
+    timeZone,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(new Date());
+}
+
+export function formatForecastDate(
+  isoDate: string,
+  timeZone = getUserTimeZone()
+): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day, 12));
+
+  return new Intl.DateTimeFormat(undefined, {
+    timeZone,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(date);
+}
+
+export function getIsoDateInTimeZone(
+  timeZone: string,
+  dayOffset = 0,
+  baseDate = new Date()
+): string {
+  const target = new Date(baseDate.getTime() + dayOffset * 86_400_000);
+
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(target);
+}
+
+export function getForecastDailyDateRange(timeZone: string) {
+  return {
+    start_date: getIsoDateInTimeZone(timeZone, 0),
+    end_date: getIsoDateInTimeZone(timeZone, 3),
+  };
+}
+
+export const mapForecastData = (
+  daily: DailyData,
+  skipDays = 1
+): ForecastDay[] => {
+  return daily.time.slice(skipDays).map((time, index) => {
+    const dayIndex = index + skipDays;
+
+    return {
+      date: time,
+      tempMax: daily.temperature_2m_max[dayIndex],
+      tempMin: daily.temperature_2m_min[dayIndex],
+      weatherCode: daily.weather_code[dayIndex],
+      uvIndexMax: daily.uv_index_max[dayIndex],
+    };
+  });
 };

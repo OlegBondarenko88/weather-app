@@ -1,29 +1,38 @@
-import { getLocale } from '@/locale/locale';
-import { getConditionEmoji, weatherCodeToCondition } from '@/helpers/helpers';
-import type { WeatherMappedData } from '@/api/api.types';
+'use client';
 
-type ForecastCardProps = {
-  weather: WeatherMappedData;
-};
+import { getLocale } from '@/locale/locale';
+import {
+  formatForecastDate,
+  getConditionEmoji,
+  weatherCodeToConditionKey,
+} from '@/helpers/helpers';
+import { useWeatherStore } from '@/store/useWeatherStore';
 
 const mobileCardClass =
   'w-full max-sm:min-h-[4.75rem] max-sm:justify-center sm:h-full';
 
-export function ForecastCard({ weather }: ForecastCardProps) {
-  const { forecast, weatherConditions } = getLocale();
+export function ForecastCard() {
+  const weather = useWeatherStore((state) => state.weather);
+
+  if (!weather || !weather.forecast) {
+    return null;
+  }
+
+  const { forecast } = weather;
+  const { forecast: forecastLabels, weatherConditions } = getLocale();
 
   return (
     <section className='win98-window w-full'>
-      <div className='win98-title-bar'>{forecast.title}</div>
+      <div className='win98-title-bar'>{forecastLabels.title}</div>
 
       <div className='win98-window-body'>
         <ul className='grid grid-cols-1 gap-stack-md sm:grid-cols-3'>
-          {weather.forecast.map((day) => {
+          {forecast.map((day) => {
             const emoji = getConditionEmoji(day.weatherCode);
 
             const weatherConditionLabel =
               weatherConditions[
-                weatherCodeToCondition(
+                weatherCodeToConditionKey(
                   day.weatherCode
                 ) as keyof typeof weatherConditions
               ];
@@ -33,7 +42,9 @@ export function ForecastCard({ weather }: ForecastCardProps) {
                 key={day.date}
                 className={`win98-sunken flex flex-col items-center justify-center px-card-x py-card-y text-center ${mobileCardClass}`}
               >
-                <p className='text-caption font-bold uppercase'>{day.date}</p>
+                <p className='text-caption font-bold uppercase'>
+                  {formatForecastDate(day.date)}
+                </p>
                 <p className='mt-inline-tight text-lead' aria-hidden='true'>
                   {emoji}
                 </p>

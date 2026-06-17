@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { getForecastDailyDateRange } from '@/helpers/helpers';
 import {
   CitiesByNameResponse,
   ERROR_REASONS,
@@ -33,8 +34,10 @@ export const getCitiesByName = async (
 export const getCachedCurrentWeatherByLocation = unstable_cache(
   async (
     latitude: number,
-    longitude: number
+    longitude: number,
+    timeZone: string
   ): Promise<WeatherResultResponse> => {
+    const { start_date, end_date } = getForecastDailyDateRange(timeZone);
     const forecastUrl = new URL(FORECAST_API_URL);
     forecastUrl.searchParams.set('latitude', String(latitude));
     forecastUrl.searchParams.set('longitude', String(longitude));
@@ -42,13 +45,13 @@ export const getCachedCurrentWeatherByLocation = unstable_cache(
       'current',
       'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,uv_index'
     );
-    forecastUrl.searchParams.set('daily', 'sunrise,sunset');
     forecastUrl.searchParams.set('timezone', 'auto');
     forecastUrl.searchParams.set(
       'daily',
       'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max'
     );
-    forecastUrl.searchParams.set('forecast_days', '3');
+    forecastUrl.searchParams.set('start_date', start_date);
+    forecastUrl.searchParams.set('end_date', end_date);
 
     const forecastResponse = await fetch(forecastUrl);
 

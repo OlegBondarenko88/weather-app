@@ -1,5 +1,3 @@
-'use client';
-
 import { CitySearchForm } from '@/components/home/CitySearchForm';
 import { CurrentWeatherCard } from '@/components/home/CurrentWeatherCard';
 import { ForecastCard } from '@/components/home/ForecastCard';
@@ -13,6 +11,8 @@ export default function HomePage() {
       <HomeHeader />
       <CitySearchForm />
       <WeatherStatus />
+      <CurrentWeatherCard />
+      {/* {showForecast && <ForecastCard weather={weather} />} */}
     </PageContainer>
   );
 }

@@ -155,7 +155,8 @@ export function CitySearchForm() {
 
     const weatherData = await getWeatherByCoordinatesAction(
       cityForWeather.latitude,
-      cityForWeather.longitude
+      cityForWeather.longitude,
+      cityForWeather.timezone
     );
 
     if (!weatherData.ok) {

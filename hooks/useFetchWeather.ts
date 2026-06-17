@@ -14,7 +14,8 @@ export async function fetchWeatherForCity(city: CityResult) {
 
   const weatherData = await getWeatherByCoordinatesAction(
     city.latitude,
-    city.longitude
+    city.longitude,
+    city.timezone
   );
 
   if (!weatherData.ok) {

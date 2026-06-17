@@ -30,6 +30,7 @@ export const en_US = {
   },
 
   currentWeather: {
+    date: 'Date',
     weather: 'Weather',
     feelsLike: 'Feels like',
     humidity: 'Humidity',

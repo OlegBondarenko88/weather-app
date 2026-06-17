@@ -24,11 +24,13 @@ export const getCitiesByNameAction = async (
 
 export const getWeatherByCoordinatesAction = async (
   latitude: number,
-  longitude: number
+  longitude: number,
+  timeZone: string
 ): Promise<WeatherMappedDataResponse> => {
   const weatherResponse = await getCachedCurrentWeatherByLocation(
     latitude,
-    longitude
+    longitude,
+    timeZone
   );
 
   if (!weatherResponse.ok) {
@@ -49,7 +51,7 @@ export const getWeatherByCoordinatesAction = async (
     sunrise: weatherData.daily?.sunrise[0],
     sunset: weatherData.daily?.sunset[0],
     uvIndex: weatherData.current?.weather_code,
-    forecast: mapForecastData(weatherData.daily as DailyData),
+    forecast: mapForecastData(weatherData.daily as DailyData, 1),
     weatherCode: weatherData.current?.weather_code,
   };
 

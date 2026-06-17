@@ -1,30 +1,51 @@
-import { getConditionEmoji, weatherCodeToCondition } from '@/helpers/helpers';
-import type { WeatherMappedData } from '@/api/api.types';
+'use client';
+
+import {
+  formatCurrentDate,
+  getConditionEmoji,
+  weatherCodeToCondition,
+} from '@/helpers/helpers';
 import { StatBubble } from './StatBubble';
 import { getLocale } from '@/locale/locale';
-
-type CurrentWeatherCardProps = {
-  weather: WeatherMappedData;
-};
+import { useWeatherStore } from '@/store/useWeatherStore';
 
 const mobileCardClass =
   'w-full max-sm:min-h-[4.75rem] max-sm:justify-center sm:h-full';
 
-export function CurrentWeatherCard({ weather }: CurrentWeatherCardProps) {
-  const { city, temp, weatherCode, apparentTemperature, humidity, windSpeed } =
+export function CurrentWeatherCard() {
+  const weather = useWeatherStore((state) => state.weather);
+  const city = useWeatherStore((state) => state.selectedCity);
+
+  if (!weather || !city) {
+    return null;
+  }
+
+  const { temp, apparentTemperature, humidity, windSpeed, weatherCode } =
     weather;
-  const emoji = getConditionEmoji(weatherCode);
+
   const { currentWeather } = getLocale();
+  const emoji = getConditionEmoji(weatherCode);
+  const todayDate = formatCurrentDate(city.timezone);
 
   return (
     <section className='win98-window w-full'>
-      <div className='win98-title-bar'>{city}</div>
+      <div className='win98-title-bar'>
+        {city.name} — {city.country}
+      </div>
 
       <div className='win98-window-body'>
         <div className='grid grid-cols-1 gap-stack-md sm:grid-cols-3'>
           <StatBubble
-            className={`sm:col-span-2 ${mobileCardClass}`}
+            className={mobileCardClass}
+            emoji='📅'
+            label={currentWeather.date}
+            value={todayDate}
+            valueClassName='line-clamp-2 leading-tight'
+          />
+
+          <StatBubble
             emoji={emoji}
+            className={mobileCardClass}
             label={currentWeather.weather}
             value={weatherCodeToCondition(weatherCode)}
             valueClassName='line-clamp-2 leading-tight'
