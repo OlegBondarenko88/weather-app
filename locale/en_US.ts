@@ -24,7 +24,9 @@ export const en_US = {
 
   searching: {
     searchingTitle: '🔍 Searching...',
+    loadingMessage: 'Fetching weather data...',
     errorTitle: '⚠️ Error',
+    retry: 'Try again 🔄',
   },
 
   currentWeather: {

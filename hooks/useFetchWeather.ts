@@ -2,34 +2,39 @@
 
 import { useEffect, startTransition } from 'react';
 import { getWeatherByCoordinatesAction } from '@/api/actions';
+import type { CityResult } from '@/api/api.types';
 import { useWeatherStore } from '@/store/useWeatherStore';
+
+export async function fetchWeatherForCity(city: CityResult) {
+  const { setIsLoading, setWeatherError, setWeather } =
+    useWeatherStore.getState();
+
+  setIsLoading(true);
+  setWeatherError(null);
+
+  const weatherData = await getWeatherByCoordinatesAction(
+    city.latitude,
+    city.longitude
+  );
+
+  if (!weatherData.ok) {
+    setWeatherError(weatherData.reason ?? 'api_error');
+    setIsLoading(false);
+    return;
+  }
+
+  setWeather(weatherData.data);
+  setIsLoading(false);
+}
 
 export const useFetchWeather = () => {
   const selectedCity = useWeatherStore((state) => state.selectedCity);
-  const setIsLoading = useWeatherStore((state) => state.setIsLoading);
-  const setWeatherError = useWeatherStore((state) => state.setWeatherError);
-  const setWeather = useWeatherStore((state) => state.setWeather);
 
   useEffect(() => {
     if (selectedCity) {
-      startTransition(async () => {
-        setIsLoading(true);
-        setWeatherError(null);
-
-        const weatherData = await getWeatherByCoordinatesAction(
-          selectedCity.latitude,
-          selectedCity.longitude
-        );
-
-        if (!weatherData.ok) {
-          setWeatherError(weatherData.reason ?? 'api_error');
-          setIsLoading(false);
-          return;
-        }
-
-        setWeather(weatherData.data);
-        setIsLoading(false);
+      startTransition(() => {
+        void fetchWeatherForCity(selectedCity);
       });
     }
-  }, [selectedCity, setWeatherError, setIsLoading, setWeather]);
+  }, [selectedCity]);
 };
