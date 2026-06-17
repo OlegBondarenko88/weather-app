@@ -48,8 +48,11 @@ export const en_US = {
     partlyCloudy: 'partly cloudy',
     cloudy: 'cloudy',
     overcast: 'overcast',
+    fog: 'fog',
     humid: 'humid',
     lightRain: 'light rain',
+    rain: 'rain',
+    snow: 'snow',
     thunderstorms: 'thunderstorms',
   },
 

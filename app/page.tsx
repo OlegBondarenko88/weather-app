@@ -12,7 +12,7 @@ export default function HomePage() {
       <CitySearchForm />
       <WeatherStatus />
       <CurrentWeatherCard />
-      {/* {showForecast && <ForecastCard weather={weather} />} */}
+      <ForecastCard />
     </PageContainer>
   );
 }
