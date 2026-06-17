@@ -1,20 +1,18 @@
 'use client';
 
 import { getLocale } from '@/locale/locale';
-import { getMockFavoriteWeather } from '@/mocks/favorites';
 import { useState } from 'react';
-import { FavoriteCityItem } from './FavoriteCityItem';
 import { FavoritesEmptyState } from './FavoritesEmptyState';
 
 export function FavoritesList() {
   const { favorites: favoritesLocale } = getLocale();
-  const [favorites, setFavorites] = useState(getMockFavoriteWeather);
+  const [favorites, setFavorites] = useState([]);
 
-  function handleRemove(city: string) {
-    setFavorites((current) =>
-      current.filter((weather) => weather.city !== city)
-    );
-  }
+  // function handleRemove(city: string) {
+  //   setFavorites((current) =>
+  //     current.filter((weather) => weather.city !== city)
+  //   );
+  // }
 
   return (
     <section className='win98-window w-full'>
@@ -27,13 +25,13 @@ export function FavoritesList() {
           <FavoritesEmptyState />
         ) : (
           <ul className='flex flex-col gap-stack-md'>
-            {favorites.map((weather) => (
+            {/* {favorites.map((weather) => (
               <FavoriteCityItem
                 key={weather.city}
                 weather={weather}
                 onRemove={handleRemove}
               />
-            ))}
+            ))} */}
           </ul>
         )}
       </div>

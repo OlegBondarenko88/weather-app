@@ -1,14 +1,14 @@
 import { getLocale } from '@/locale/locale';
-import { getWeatherRecommendationKeys } from '@/helpers/getWeatherRecommendations';
-import type { WeatherData } from '@/types/weatherTypes';
+import { getWeatherRecommendationKeys } from '@/helpers/helpers';
+import type { WeatherMappedData } from '@/api/api.types';
 
 type WeatherRecommendationsProps = {
-  weather: WeatherData;
+  weather: WeatherMappedData;
 };
 
 export function Recommendations({ weather }: WeatherRecommendationsProps) {
   const { recommendations } = getLocale();
-  const recommendationKeys = getWeatherRecommendationKeys(weather.current);
+  const recommendationKeys = getWeatherRecommendationKeys(weather);
 
   const tips =
     recommendationKeys.length > 0

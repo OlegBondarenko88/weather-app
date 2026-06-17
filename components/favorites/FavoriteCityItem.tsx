@@ -1,34 +1,28 @@
 import { TrashCanIcon } from '@/components/icons/TrashCanIcon';
 import { ROUTES } from '@/config/constants';
-import { getConditionEmoji, weatherConditionToKey } from '@/helpers/helpers';
+import { getConditionEmoji, weatherCodeToCondition } from '@/helpers/helpers';
 import { getLocale } from '@/locale/locale';
-import type { WeatherData } from '@/types/weatherTypes';
+import type { WeatherMappedData } from '@/api/api.types';
 import Link from 'next/link';
 
 type FavoriteCityItemProps = {
-  weather: WeatherData;
+  weather: WeatherMappedData;
   onRemove: (city: string) => void;
 };
 
 export function FavoriteCityItem({ weather, onRemove }: FavoriteCityItemProps) {
-  const { city, country, current } = weather;
-  const emoji = getConditionEmoji(current.condition);
-  const { favorites, weatherConditions } = getLocale();
+  const { city, temp, weatherCode } = weather;
+  const emoji = getConditionEmoji(weatherCode);
+  const { favorites } = getLocale();
 
-  const conditionLabel =
-    weatherConditions[
-      weatherConditionToKey(current.condition) as keyof typeof weatherConditions
-    ];
+  const conditionLabel = weatherCodeToCondition(weatherCode);
 
   return (
     <li className='win98-sunken flex flex-col gap-stack-md px-card-x py-card-y sm:flex-row sm:items-center sm:justify-between'>
       <div className='min-w-0'>
-        <p className='font-bold text-lead'>
-          {city}, {country}
-        </p>
+        <p className='font-bold text-lead'>{city}</p>
         <p className='mt-inline-tight text-body'>
-          <span aria-hidden='true'>{emoji}</span> {conditionLabel} ·{' '}
-          {current.temp}
+          <span aria-hidden='true'>{emoji}</span> {conditionLabel} · {temp}
           °C
         </p>
       </div>

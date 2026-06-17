@@ -1,9 +1,9 @@
 import { getLocale } from '@/locale/locale';
-import { getConditionEmoji, weatherConditionToKey } from '@/helpers/helpers';
-import type { WeatherData } from '@/types/weatherTypes';
+import { getConditionEmoji, weatherCodeToCondition } from '@/helpers/helpers';
+import type { WeatherMappedData } from '@/api/api.types';
 
 type ForecastCardProps = {
-  weather: WeatherData;
+  weather: WeatherMappedData;
 };
 
 const mobileCardClass =
@@ -19,12 +19,12 @@ export function ForecastCard({ weather }: ForecastCardProps) {
       <div className='win98-window-body'>
         <ul className='grid grid-cols-1 gap-stack-md sm:grid-cols-3'>
           {weather.forecast.map((day) => {
-            const emoji = getConditionEmoji(day.condition);
+            const emoji = getConditionEmoji(day.weatherCode);
 
             const weatherConditionLabel =
               weatherConditions[
-                weatherConditionToKey(
-                  day.condition
+                weatherCodeToCondition(
+                  day.weatherCode
                 ) as keyof typeof weatherConditions
               ];
 
@@ -33,9 +33,7 @@ export function ForecastCard({ weather }: ForecastCardProps) {
                 key={day.date}
                 className={`win98-sunken flex flex-col items-center justify-center px-card-x py-card-y text-center ${mobileCardClass}`}
               >
-                <p className='text-caption font-bold uppercase'>
-                  {day.dayLabel}
-                </p>
+                <p className='text-caption font-bold uppercase'>{day.date}</p>
                 <p className='mt-inline-tight text-lead' aria-hidden='true'>
                   {emoji}
                 </p>
@@ -43,8 +41,10 @@ export function ForecastCard({ weather }: ForecastCardProps) {
                   {weatherConditionLabel}
                 </p>
                 <p className='mt-inline-tight font-bold text-lead'>
-                  {day.high}°{' '}
-                  <span className='text-caption font-bold'>/ {day.low}°</span>
+                  {day.tempMax}°{' '}
+                  <span className='text-caption font-bold'>
+                    / {day.tempMin}°
+                  </span>
                 </p>
               </li>
             );

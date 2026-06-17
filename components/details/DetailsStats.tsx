@@ -1,48 +1,49 @@
 import { getLocale } from '@/locale/locale';
 import { StatBubble } from '@/components/home/StatBubble';
-import type { WeatherData } from '@/types/weatherTypes';
+import type { WeatherMappedData } from '@/api/api.types';
 
 type DetailsStatsProps = {
-  weather: WeatherData;
+  weather: WeatherMappedData;
 };
 
 const mobileCardClass =
   'w-full max-sm:min-h-[4.75rem] max-sm:justify-center sm:h-full';
 
 export function DetailsStats({ weather }: DetailsStatsProps) {
-  const { current } = weather;
+  const { apparentTemperature, humidity, windSpeed, uvIndex, sunrise, sunset } =
+    weather;
   const { details } = getLocale();
 
   const stats = [
     {
       emoji: '🌡️',
       label: details.feelsLike,
-      value: `${current.feelsLike}°C`,
+      value: `${apparentTemperature}°C`,
     },
     {
       emoji: '💦',
       label: details.humidity,
-      value: `${current.humidity}%`,
+      value: `${humidity}%`,
     },
     {
       emoji: '💨',
       label: details.wind,
-      value: `${current.windSpeed} km/h`,
+      value: `${windSpeed} km/h`,
     },
     {
       emoji: '☀️',
       label: details.uvIndex,
-      value: `${current.uvIndex}`,
+      value: `${uvIndex}`,
     },
     {
       emoji: '🌅',
       label: details.sunrise,
-      value: current.sunrise,
+      value: sunrise,
     },
     {
       emoji: '🌇',
       label: details.sunset,
-      value: current.sunset,
+      value: sunset,
     },
   ] as const;
 

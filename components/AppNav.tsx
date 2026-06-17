@@ -9,7 +9,6 @@ import { getLocale } from '@/locale/locale';
 
 export function AppNav() {
   const pathname = usePathname();
-
   const { navigation } = getLocale();
 
   const navLinks = [
