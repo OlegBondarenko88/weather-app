@@ -1,7 +1,5 @@
 export const DEFAULT_LOCALE = 'en_US';
 
-export const DEFAULT_CITY = 'Kyiv';
-
 export const ROUTES = {
   HOME: '/',
   DETAILS: '/details',

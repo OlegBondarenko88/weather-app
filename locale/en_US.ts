@@ -19,8 +19,9 @@ export const en_US = {
     button: 'Go! 🚀',
   },
 
-  error: {
-    title: '⚠️ Error',
+  searching: {
+    searchingTitle: '🔍 Searching...',
+    errorTitle: '⚠️ Error',
   },
 
   currentWeather: {
@@ -57,6 +58,7 @@ export const en_US = {
     uvIndex: 'UV index',
     sunrise: 'Sunrise',
     sunset: 'Sunset',
+    loading: 'Loading...',
   },
 
   recommendations: {
