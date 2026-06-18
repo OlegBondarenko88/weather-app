@@ -3,6 +3,7 @@
 import { useEffect, startTransition } from 'react';
 import { fetchWeatherByCoordinates } from '@/api/client';
 import type { CityResult } from '@/api/api.types';
+import { ERROR_REASONS } from '@/api/api.types';
 import { useWeatherStore } from '@/store/useWeatherStore';
 
 type FetchWeatherOptions = {
@@ -20,27 +21,38 @@ export async function fetchWeatherForCity(
   if (!background) {
     setIsLoading(true);
     setWeatherError(null);
+    setWeather(null);
   }
 
-  const weatherData = await fetchWeatherByCoordinates(
-    city.latitude,
-    city.longitude,
-    city.timezone
-  );
+  try {
+    const weatherData = await fetchWeatherByCoordinates(
+      city.latitude,
+      city.longitude,
+      city.timezone
+    );
 
-  if (!weatherData.ok) {
-    if (!background) {
-      setWeatherError(weatherData.reason ?? 'api_error');
-      setIsLoading(false);
+    if (!weatherData.ok) {
+      if (!background) {
+        setWeather(null);
+        setWeatherError(weatherData.reason ?? ERROR_REASONS.API_ERROR);
+        setIsLoading(false);
+      }
+
+      return;
     }
 
-    return;
-  }
+    setWeather(weatherData.data);
+    setWeatherError(null);
 
-  setWeather(weatherData.data);
-
-  if (!background) {
-    setIsLoading(false);
+    if (!background) {
+      setIsLoading(false);
+    }
+  } catch {
+    if (!background) {
+      setWeather(null);
+      setWeatherError(ERROR_REASONS.NETWORK_ERROR);
+      setIsLoading(false);
+    }
   }
 }
 

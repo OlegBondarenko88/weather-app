@@ -20,6 +20,9 @@ export const en_US = {
     latinOnlyError: 'Use Latin letters only (A-Z).',
     emptyError: 'City not found',
     searching: 'Searching cities...',
+    recentSearches: 'Recent searches',
+    loadingHistory: 'Loading recent searches...',
+    removeFromHistory: 'Remove from history',
   },
 
   searching: {
@@ -48,6 +51,9 @@ export const en_US = {
     feelsLike: 'Feels like',
     humidity: 'Humidity',
     wind: 'Wind',
+    addToFavorites: '⭐ Add to favorites',
+    inFavorites: '⭐ In favorites',
+    savingFavorite: 'Saving...',
   },
 
   forecast: {
@@ -104,7 +110,7 @@ export const en_US = {
     subtitle: 'Quick access to weather for your saved cities.',
     viewDetails: 'View details',
     remove: 'Remove',
-    empty: 'No favorites yet. Search for a city on Home to save it here.',
+    empty: 'No favorites yet. Open a city on Home and tap Add to favorites.',
     goHome: '🏠 Go to Home',
   },
 };

@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 
 import { fetchCityByCoordinates } from '@/api/client';
 import type { CityResult } from '@/api/api.types';
-import { ensureFavoriteCity } from '@/helpers/ensureFavoriteCity';
 import { getBrowserCoordinates } from '@/helpers/geolocation';
 import {
   loadSelectedCity,
@@ -33,7 +32,6 @@ export function useCityLocationConfirm() {
 
     saveSelectedCity(detectedCity);
     setSelectedCity(detectedCity);
-    void ensureFavoriteCity(detectedCity.name);
     setPendingConfirmation(null);
   };
 
@@ -84,7 +82,6 @@ export function useCityLocationConfirm() {
 
           saveSelectedCity(detectedCity);
           setSelectedCity(detectedCity);
-          void ensureFavoriteCity(detectedCity.name);
           return;
         }
       }

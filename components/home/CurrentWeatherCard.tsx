@@ -5,6 +5,7 @@ import {
   getConditionEmoji,
   weatherCodeToCondition,
 } from '@/helpers/helpers';
+import { useAddFavorite } from '@/hooks/useAddFavorite';
 import { StatBubble } from './StatBubble';
 import { getLocale } from '@/locale/locale';
 import { useWeatherStore } from '@/store/useWeatherStore';
@@ -16,8 +17,11 @@ export function CurrentWeatherCard() {
   const weather = useWeatherStore((state) => state.weather);
   const city = useWeatherStore((state) => state.selectedCity);
   const isLoading = useWeatherStore((state) => state.isLoading);
+  const weatherError = useWeatherStore((state) => state.weatherError);
+  const { isFavorite, isChecking, isSaving, error, addToFavorites } =
+    useAddFavorite(city?.name);
 
-  if (!weather || !city || isLoading) {
+  if (!weather || !city || isLoading || weatherError) {
     return null;
   }
 
@@ -27,14 +31,36 @@ export function CurrentWeatherCard() {
   const { currentWeather } = getLocale();
   const emoji = getConditionEmoji(weatherCode);
   const todayDate = formatCurrentDate(city.timezone);
+  const favoriteButtonLabel = isFavorite
+    ? currentWeather.inFavorites
+    : isSaving
+      ? currentWeather.savingFavorite
+      : currentWeather.addToFavorites;
 
   return (
     <section className='win98-window w-full'>
-      <div className='win98-title-bar'>
-        {city.name} — {city.country}
+      <div className='win98-title-bar flex items-center justify-between gap-inline-tight'>
+        <span>
+          {city.name} — {city.country}
+        </span>
+        <button
+          type='button'
+          className='win98-button shrink-0'
+          onClick={() => void addToFavorites()}
+          disabled={isFavorite || isChecking || isSaving}
+          aria-pressed={isFavorite}
+        >
+          {favoriteButtonLabel}
+        </button>
       </div>
 
       <div className='win98-window-body'>
+        {error && (
+          <p className='mb-stack-md text-body font-bold' role='alert'>
+            {error}
+          </p>
+        )}
+
         <div className='grid grid-cols-1 gap-stack-md sm:grid-cols-3'>
           <StatBubble
             className={mobileCardClass}

@@ -7,8 +7,9 @@ import { ForecastDayItem } from './ForecastDayItem';
 export function ForecastCard() {
   const weather = useWeatherStore((state) => state.weather);
   const isLoading = useWeatherStore((state) => state.isLoading);
+  const weatherError = useWeatherStore((state) => state.weatherError);
 
-  if (!weather || !weather.forecast || isLoading) {
+  if (!weather || !weather.forecast || isLoading || weatherError) {
     return null;
   }
 

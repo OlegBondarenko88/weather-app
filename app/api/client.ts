@@ -1,4 +1,4 @@
-import { apiClient } from '@/api/xhrService';
+import { apiClient, getApiResponse } from '@/api/xhrService';
 import type {
   CitiesByNameResponse,
   CityResultResponse,
@@ -12,6 +12,13 @@ export type FavoriteCityRecord = {
   created_at: string;
 };
 
+export type SearchHistoryRecord = {
+  id: string;
+  search_term: string;
+  user_id: string;
+  timestamp: string;
+};
+
 type FavoritesResponse =
   | { ok: true; data: FavoriteCityRecord[] }
   | { ok: false; data: null; reason?: string };
@@ -20,25 +27,33 @@ type FavoriteMutationResponse =
   | { ok: true; data: FavoriteCityRecord | null }
   | { ok: false; data: null; reason?: string };
 
+type SearchHistoryResponse =
+  | { ok: true; data: SearchHistoryRecord[] }
+  | { ok: false; data: null; reason?: string };
+
+type SearchHistoryMutationResponse =
+  | { ok: true; data: SearchHistoryRecord | null }
+  | { ok: false; data: null; reason?: string };
+
 export async function fetchCitiesByName(
   cityName: string
 ): Promise<CitiesByNameResponse> {
-  const { data } = await apiClient.get<CitiesByNameResponse>('/api/cities', {
-    params: { name: cityName },
-  });
-
-  return data;
+  return getApiResponse(() =>
+    apiClient.get<CitiesByNameResponse>('/api/cities', {
+      params: { name: cityName },
+    })
+  );
 }
 
 export async function fetchCityByCoordinates(
   latitude: number,
   longitude: number
 ): Promise<CityResultResponse> {
-  const { data } = await apiClient.get<CityResultResponse>('/api/cities', {
-    params: { latitude, longitude },
-  });
-
-  return data;
+  return getApiResponse(() =>
+    apiClient.get<CityResultResponse>('/api/cities', {
+      params: { latitude, longitude },
+    })
+  );
 }
 
 export async function fetchWeatherByCoordinates(
@@ -46,40 +61,61 @@ export async function fetchWeatherByCoordinates(
   longitude: number,
   timeZone: string
 ): Promise<WeatherMappedDataResponse> {
-  const { data } = await apiClient.get<WeatherMappedDataResponse>(
-    '/api/weather',
-    {
+  return getApiResponse(() =>
+    apiClient.get<WeatherMappedDataResponse>('/api/weather', {
       params: { latitude, longitude, timezone: timeZone },
-    }
+    })
   );
-
-  return data;
 }
 
 export async function fetchFavoriteCities(): Promise<FavoritesResponse> {
-  const { data } = await apiClient.get<FavoritesResponse>('/api/favorites');
-
-  return data;
+  return getApiResponse(() =>
+    apiClient.get<FavoritesResponse>('/api/favorites')
+  );
 }
 
 export async function addFavoriteCity(
   cityName: string
 ): Promise<FavoriteMutationResponse> {
-  const { data } = await apiClient.post<FavoriteMutationResponse>(
-    '/api/favorites',
-    { city_name: cityName }
+  return getApiResponse(() =>
+    apiClient.post<FavoriteMutationResponse>('/api/favorites', {
+      city_name: cityName,
+    })
   );
-
-  return data;
 }
 
 export async function removeFavoriteCity(
   id: string
 ): Promise<FavoriteMutationResponse> {
-  const { data } = await apiClient.delete<FavoriteMutationResponse>(
-    '/api/favorites',
-    { params: { id } }
+  return getApiResponse(() =>
+    apiClient.delete<FavoriteMutationResponse>('/api/favorites', {
+      params: { id },
+    })
   );
+}
 
-  return data;
+export async function fetchSearchHistory(): Promise<SearchHistoryResponse> {
+  return getApiResponse(() =>
+    apiClient.get<SearchHistoryResponse>('/api/search-history')
+  );
+}
+
+export async function addSearchHistory(
+  searchTerm: string
+): Promise<SearchHistoryMutationResponse> {
+  return getApiResponse(() =>
+    apiClient.post<SearchHistoryMutationResponse>('/api/search-history', {
+      search_term: searchTerm,
+    })
+  );
+}
+
+export async function removeSearchHistory(
+  id: string
+): Promise<SearchHistoryMutationResponse> {
+  return getApiResponse(() =>
+    apiClient.delete<SearchHistoryMutationResponse>('/api/search-history', {
+      params: { id },
+    })
+  );
 }
