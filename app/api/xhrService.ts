@@ -1,34 +1,25 @@
+import axios, { type AxiosInstance, type AxiosRequestConfig, type AxiosResponse } from 'axios';
 import { ERROR_REASONS } from '@/api/api.types';
 import { FETCH_TIMEOUT_MS } from '@/config/constants';
 
+export const apiClient: AxiosInstance = axios.create({
+  timeout: FETCH_TIMEOUT_MS,
+});
+
 export type FetchResult =
-  | { ok: true; response: Response }
+  | { ok: true; response: AxiosResponse }
   | { ok: false; reason: ERROR_REASONS };
 
-export async function fetchWithTimeout(
-  input: RequestInfo | URL,
-  init?: RequestInit,
-  timeoutMs = FETCH_TIMEOUT_MS
-): Promise<Response> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    return await fetch(input, {
-      ...init,
-      signal: controller.signal,
-    });
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
 export async function safeFetch(
-  input: RequestInfo | URL,
-  init?: RequestInit
+  url: string | URL,
+  config?: AxiosRequestConfig
 ): Promise<FetchResult> {
   try {
-    const response = await fetchWithTimeout(input, init);
+    const response = await apiClient.get(url.toString(), {
+      ...config,
+      validateStatus: () => true,
+    });
+
     return { ok: true, response };
   } catch {
     return { ok: false, reason: ERROR_REASONS.NETWORK_ERROR };

@@ -63,11 +63,11 @@ async function reverseGeocodeCoordinates(
 
   const response = fetchResult.response;
 
-  if (!response.ok) {
+  if (response.status < 200 || response.status >= 300) {
     return null;
   }
 
-  const data = await response.json();
+  const data = response.data;
   const address = data.address;
 
   if (!address) {
@@ -118,11 +118,11 @@ export const getCityByCoordinates = async (
 
   const searchResponse = searchFetchResult.response;
 
-  if (!searchResponse.ok) {
+  if (searchResponse.status < 200 || searchResponse.status >= 300) {
     return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
   }
 
-  const searchResult = await searchResponse.json();
+  const searchResult = searchResponse.data;
   const cityResults = (searchResult.results ?? null) as CityResult[] | null;
 
   if (!cityResults?.length) {
@@ -165,11 +165,11 @@ export const getCitiesByName = async (
 
   const searchResponse = searchFetchResult.response;
 
-  if (!searchResponse.ok) {
+  if (searchResponse.status < 200 || searchResponse.status >= 300) {
     return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
   }
 
-  const searchResult = await searchResponse.json();
+  const searchResult = searchResponse.data;
   const cityResults = searchResult.results ?? null;
 
   return { ok: true, data: cityResults };
@@ -205,17 +205,11 @@ export const getCachedCurrentWeatherByLocation = unstable_cache(
 
     const forecastResponse = forecastFetchResult.response;
 
-    if (!forecastResponse.ok) {
+    if (forecastResponse.status < 200 || forecastResponse.status >= 300) {
       return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
     }
 
-    let weatherData;
-
-    try {
-      weatherData = await forecastResponse.json();
-    } catch {
-      return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
-    }
+    const weatherData = forecastResponse.data;
 
     if (!weatherData) {
       return { ok: false, data: null, reason: ERROR_REASONS.NOT_FOUND };
