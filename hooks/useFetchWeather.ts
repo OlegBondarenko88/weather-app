@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, startTransition } from 'react';
-import { getWeatherByCoordinatesAction } from '@/api/actions';
+import { fetchWeatherByCoordinates } from '@/api/client';
 import type { CityResult } from '@/api/api.types';
 import { useWeatherStore } from '@/store/useWeatherStore';
 
@@ -22,7 +22,7 @@ export async function fetchWeatherForCity(
     setWeatherError(null);
   }
 
-  const weatherData = await getWeatherByCoordinatesAction(
+  const weatherData = await fetchWeatherByCoordinates(
     city.latitude,
     city.longitude,
     city.timezone

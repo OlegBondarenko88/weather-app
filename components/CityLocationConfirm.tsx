@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { getCityByCoordinatesAction } from '@/api/actions';
+import { fetchCityByCoordinates } from '@/api/client';
 import type { CityResult } from '@/api/api.types';
 import { getBrowserCoordinates } from '@/helpers/geolocation';
 import {
@@ -60,7 +60,7 @@ export function CityLocationConfirm() {
       }
 
       if (coordinates) {
-        const cityResponse = await getCityByCoordinatesAction(
+        const cityResponse = await fetchCityByCoordinates(
           coordinates.latitude,
           coordinates.longitude
         );

@@ -3,8 +3,8 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import {
-  getCitiesByNameAction,
-} from '@/api/actions';
+  fetchCitiesByName,
+} from '@/api/client';
 import { CityResult } from '@/api/api.types';
 import { getErrorMessage } from '@/helpers/errors';
 import { hasOnlyLatinCharacters } from '@/helpers/validation';
@@ -60,7 +60,7 @@ export function CitySearchForm() {
       setCitiesError(null);
 
       try {
-        const searchResult = await getCitiesByNameAction(normalizedValue);
+        const searchResult = await fetchCitiesByName(normalizedValue);
         const { ok, data, reason } = searchResult;
 
         if (requestId !== searchRequestId.current) {
