@@ -89,6 +89,7 @@ export function getConditionEmoji(weatherCode: number): string {
 
 export type WeatherRecommendationKey =
   | 'wearJacket'
+  | 'wearSunglasses'
   | 'dressLight'
   | 'bringUmbrella'
   | 'useSunscreen'
@@ -99,7 +100,7 @@ export type WeatherRecommendationKey =
   | 'feelsColder'
   | 'feelsWarmer';
 
-const rainyConditions = new Set(['lightRain', 'thunderstorms']);
+const rainyConditions = new Set(['lightRain', 'rain', 'thunderstorms']);
 const sunnyConditions = new Set(['sunny', 'mostlySunny', 'clear']);
 
 export function getWeatherRecommendationKeys(
@@ -108,8 +109,12 @@ export function getWeatherRecommendationKeys(
   const keys: WeatherRecommendationKey[] = [];
   const conditionKey = weatherCodeToConditionKey(current.weatherCode);
 
-  if (current.apparentTemperature <= 10) {
+  if (current.temp < 10) {
     keys.push('wearJacket');
+  }
+
+  if (current.temp > 25 && sunnyConditions.has(conditionKey)) {
+    keys.push('wearSunglasses');
   }
 
   if (current.apparentTemperature >= 28) {

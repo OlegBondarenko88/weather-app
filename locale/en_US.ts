@@ -85,9 +85,10 @@ export const en_US = {
 
   recommendations: {
     recommendationsTitle: "🧥 Today's tips",
-    wearJacket: "Wear a jacket; it's cold outside.",
+    wearJacket: 'Wear a warm jacket.',
+    wearSunglasses: 'Wear sunglasses.',
     dressLight: 'Light clothing will keep you comfortable.',
-    bringUmbrella: 'Bring an umbrella — rain is expected.',
+    bringUmbrella: 'Take an umbrella.',
     useSunscreen: "UV is high — don't skip sunscreen.",
     stayHydrated: 'Drink plenty of water today.',
     windyOutside: "It's windy — a windbreaker helps.",
