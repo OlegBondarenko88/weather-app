@@ -159,9 +159,6 @@ export function CitySearchForm() {
   useEffect(() => {
     if (!debouncedValue?.trim()) {
       searchRequestId.current += 1;
-      setCities([]);
-      setIsDropdownOpen(false);
-      setIsCitiesLoading(false);
       return;
     }
 
@@ -185,6 +182,14 @@ export function CitySearchForm() {
 
       setSearchValue(state.selectedCity?.name ?? '');
       setCityForWeather(state.selectedCity);
+
+      if (!state.selectedCity) {
+        searchRequestId.current += 1;
+        setCities([]);
+        setCitiesError(null);
+        setIsCitiesLoading(false);
+        setIsDropdownOpen(false);
+      }
     });
   }, []);
 
