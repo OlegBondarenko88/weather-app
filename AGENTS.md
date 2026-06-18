@@ -34,10 +34,8 @@ Based on weather data, the app provides:
 
   * The detected city becomes the default search location
   * Weather data is automatically loaded for that city
-* If permission is denied:
-
-  * The app falls back to a default city (e.g. "Kyiv")
 * The user can always manually change the city
+
 
 ## Tech Stack
 

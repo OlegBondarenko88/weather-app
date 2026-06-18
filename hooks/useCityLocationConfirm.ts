@@ -22,6 +22,7 @@ export function useCityLocationConfirm() {
   const setSelectedCity = useWeatherStore((state) => state.setSelectedCity);
   const [pendingConfirmation, setPendingConfirmation] =
     useState<PendingCityConfirmation | null>(null);
+  const [isLocationUnavailable, setIsLocationUnavailable] = useState(false);
 
   const handleConfirm = () => {
     if (!pendingConfirmation) {
@@ -45,6 +46,10 @@ export function useCityLocationConfirm() {
     }
 
     setPendingConfirmation(null);
+  };
+
+  const handleDismissUnavailable = () => {
+    setIsLocationUnavailable(false);
   };
 
   useEffect(() => {
@@ -88,7 +93,10 @@ export function useCityLocationConfirm() {
 
       if (savedCity) {
         setSelectedCity(savedCity);
+        return;
       }
+
+      setIsLocationUnavailable(true);
     }
 
     void resolveInitialCity();
@@ -98,7 +106,7 @@ export function useCityLocationConfirm() {
     };
   }, [setSelectedCity]);
 
-  const message = pendingConfirmation
+  const confirmMessage = pendingConfirmation
     ? locationConfirm.message.replace(
         '{city}',
         pendingConfirmation.detectedCity.name
@@ -106,10 +114,12 @@ export function useCityLocationConfirm() {
     : null;
 
   return {
-    isOpen: Boolean(pendingConfirmation),
+    isConfirmOpen: Boolean(pendingConfirmation),
+    isLocationUnavailable,
     locationConfirm,
-    message,
+    confirmMessage,
     handleConfirm,
     handleDeny,
+    handleDismissUnavailable,
   };
 }

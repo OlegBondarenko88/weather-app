@@ -43,6 +43,9 @@ export const en_US = {
     message: 'Is your city {city}?',
     confirm: 'Yes',
     deny: 'No',
+    unavailableTitle: '📍 Location unavailable',
+    unavailableMessage: "Sorry, we can't determine your location right now.",
+    dismiss: 'OK',
   },
 
   currentWeather: {
