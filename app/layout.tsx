@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { AppInit } from '@/components/AppInit';
 import { AppNav } from '@/components/AppNav';
-import { nunito } from '@/lib/fonts';
+import { nunito } from '@/styles/fonts';
 import './globals.css';
 
 export const metadata: Metadata = {

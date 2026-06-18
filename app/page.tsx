@@ -1,6 +1,6 @@
 import { CitySearchForm } from '@/components/home/CitySearchForm';
 import { CurrentWeatherCard } from '@/components/home/CurrentWeatherCard';
-import { ForecastCard } from '@/components/home/ForecastCard';
+import { ForecastCard } from '@/components/forecast/ForecastCard';
 import { HomeHeader } from '@/components/home/HomeHeader';
 import { WeatherStatus } from '@/components/home/WeatherStatus';
 import { PageContainer } from '@/components/PageContainer';

@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../lib/generated/prisma"
+  output   = "./generated/prisma"
 }
 
 datasource db {
@@ -15,4 +15,14 @@ model FavoriteCity {
 
   @@unique([user_id, city_name])
   @@map("favorite_cities")
+}
+
+model SearchHistory {
+  id          String   @id @default(uuid())
+  search_term String
+  user_id     String
+  timestamp   DateTime @default(now())
+
+  @@unique([user_id, search_term])
+  @@map("search_history")
 }

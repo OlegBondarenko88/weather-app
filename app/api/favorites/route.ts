@@ -4,8 +4,8 @@ import {
   addFavoriteCity,
   listFavoriteCities,
   removeFavoriteCity,
-} from '@/lib/favoritesRepository';
-import { getOrCreateGuestUserId } from '@/lib/guestUser';
+} from '@/repositories/favoritesRepository';
+import { getOrCreateGuestUserId } from '@/helpers/guestUser';
 
 export async function GET() {
   const userId = await getOrCreateGuestUserId();

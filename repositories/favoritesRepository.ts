@@ -1,6 +1,6 @@
-import type { FavoriteCity } from '@/lib/generated/prisma/client';
+import type { FavoriteCity } from '@/prisma/generated/prisma/client';
 
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/prisma/prisma';
 
 export async function listFavoriteCities(
   userId: string

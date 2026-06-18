@@ -4,7 +4,7 @@ import { DetailsEmptyState } from '@/components/details/DetailsEmptyState';
 import { DetailsStats } from '@/components/details/DetailsStats';
 import { DetailsSummary } from '@/components/details/DetailsSummary';
 import { Recommendations } from '@/components/details/Recommendations';
-import { ForecastCard } from '@/components/home/ForecastCard';
+import { ForecastCard } from '@/components/forecast/ForecastCard';
 import { WeatherStatus } from '@/components/home/WeatherStatus';
 import { PageContainer } from '@/components/PageContainer';
 import { useWeatherStore } from '@/store/useWeatherStore';
