@@ -1,13 +1,17 @@
+'use client';
+
 import { getLocale } from '@/locale/locale';
 import { getWeatherRecommendationKeys } from '@/helpers/helpers';
-import type { WeatherMappedData } from '@/api/api.types';
+import { useWeatherStore } from '@/store/useWeatherStore';
 
-type WeatherRecommendationsProps = {
-  weather: WeatherMappedData;
-};
-
-export function Recommendations({ weather }: WeatherRecommendationsProps) {
+export function Recommendations() {
+  const weather = useWeatherStore((state) => state.weather);
   const { recommendations } = getLocale();
+
+  if (!weather) {
+    return null;
+  }
+
   const recommendationKeys = getWeatherRecommendationKeys(weather);
 
   const tips =
