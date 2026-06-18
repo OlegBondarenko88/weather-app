@@ -6,6 +6,7 @@ import {
   getCitiesByNameAction,
 } from '@/api/actions';
 import { CityResult } from '@/api/api.types';
+import { getErrorMessage } from '@/helpers/errors';
 import { hasOnlyLatinCharacters } from '@/helpers/validation';
 import { saveSelectedCity } from '@/helpers/selectedCityStorage';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -76,7 +77,7 @@ export function CitySearchForm() {
 
         if (!ok) {
           setCities([]);
-          setCitiesError(reason ?? 'api_error');
+          setCitiesError(getErrorMessage(reason));
           return;
         }
 

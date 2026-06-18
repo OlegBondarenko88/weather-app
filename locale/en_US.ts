@@ -29,6 +29,12 @@ export const en_US = {
     retry: 'Try again 🔄',
   },
 
+  errors: {
+    notFound: 'City or weather data not found.',
+    apiError: 'Weather service is unavailable. Please try again.',
+    networkError: 'Request timed out. Check your connection and try again.',
+  },
+
   locationConfirm: {
     title: '📍 Location check',
     message: 'Is your city {city}?',

@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { getForecastDailyDateRange } from '@/helpers/helpers';
+import { safeFetch } from '@/api/xhrService';
 import {
   CitiesByNameResponse,
   CityResult,
@@ -32,7 +33,11 @@ function getDistanceKm(
       Math.cos(latitudeBRadians) *
       Math.sin(deltaLongitude / 2) ** 2;
 
-  return earthRadiusKm * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+  return (
+    earthRadiusKm *
+    2 *
+    Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine))
+  );
 }
 
 async function reverseGeocodeCoordinates(
@@ -45,12 +50,18 @@ async function reverseGeocodeCoordinates(
   reverseUrl.searchParams.set('format', 'json');
   reverseUrl.searchParams.set('addressdetails', '1');
 
-  const response = await fetch(reverseUrl, {
+  const fetchResult = await safeFetch(reverseUrl, {
     headers: {
       'User-Agent': NOMINATIM_USER_AGENT,
       'Accept-Language': 'en',
     },
   });
+
+  if (!fetchResult.ok) {
+    return null;
+  }
+
+  const response = fetchResult.response;
 
   if (!response.ok) {
     return null;
@@ -99,7 +110,13 @@ export const getCityByCoordinates = async (
     searchUrl.searchParams.set('countryCode', location.countryCode);
   }
 
-  const searchResponse = await fetch(searchUrl);
+  const searchFetchResult = await safeFetch(searchUrl);
+
+  if (!searchFetchResult.ok) {
+    return { ok: false, data: null, reason: searchFetchResult.reason };
+  }
+
+  const searchResponse = searchFetchResult.response;
 
   if (!searchResponse.ok) {
     return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
@@ -140,7 +157,13 @@ export const getCitiesByName = async (
   searchUrl.searchParams.set('count', '10');
   searchUrl.searchParams.set('format', 'json');
 
-  const searchResponse = await fetch(searchUrl);
+  const searchFetchResult = await safeFetch(searchUrl);
+
+  if (!searchFetchResult.ok) {
+    return { ok: false, data: null, reason: searchFetchResult.reason };
+  }
+
+  const searchResponse = searchFetchResult.response;
 
   if (!searchResponse.ok) {
     return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
@@ -174,13 +197,25 @@ export const getCachedCurrentWeatherByLocation = unstable_cache(
     forecastUrl.searchParams.set('start_date', start_date);
     forecastUrl.searchParams.set('end_date', end_date);
 
-    const forecastResponse = await fetch(forecastUrl);
+    const forecastFetchResult = await safeFetch(forecastUrl);
+
+    if (!forecastFetchResult.ok) {
+      return { ok: false, data: null, reason: forecastFetchResult.reason };
+    }
+
+    const forecastResponse = forecastFetchResult.response;
 
     if (!forecastResponse.ok) {
       return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
     }
 
-    const weatherData = await forecastResponse.json();
+    let weatherData;
+
+    try {
+      weatherData = await forecastResponse.json();
+    } catch {
+      return { ok: false, data: null, reason: ERROR_REASONS.API_ERROR };
+    }
 
     if (!weatherData) {
       return { ok: false, data: null, reason: ERROR_REASONS.NOT_FOUND };

@@ -1,6 +1,7 @@
 'use client';
 
 import { fetchWeatherForCity } from '@/hooks/useFetchWeather';
+import { getErrorMessage } from '@/helpers/errors';
 import { getLocale } from '@/locale/locale';
 import { useWeatherStore } from '@/store/useWeatherStore';
 
@@ -23,7 +24,7 @@ export function WeatherStatus() {
       <div className='win98-window w-full' role='alert'>
         <div className='win98-title-bar'>{searching.errorTitle}</div>
         <div className='win98-window-body'>
-          <p className='text-body font-bold'>{weatherError}</p>
+          <p className='text-body font-bold'>{getErrorMessage(weatherError)}</p>
           {selectedCity ? (
             <button
               type='button'

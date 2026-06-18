@@ -2,6 +2,8 @@ export const DEFAULT_LOCALE = 'en_US';
 
 export const SEARCH_DEBOUNCE_MS = 500;
 
+export const FETCH_TIMEOUT_MS = 10_000;
+
 export const ROUTES = {
   HOME: '/',
   DETAILS: '/details',
