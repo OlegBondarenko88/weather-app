@@ -32,8 +32,7 @@ export default function DetailsPage() {
 
   return (
     <PageContainer>
-      <DetailsSummary weather={weather} />
-      <DetailsStats weather={weather} />
+      <DetailsSummary />
       <Recommendations weather={weather} />
       <ForecastCard />
     </PageContainer>

@@ -1,23 +1,27 @@
+'use client';
+
 import { getLocale } from '@/locale/locale';
 import { getConditionEmoji, weatherCodeToCondition } from '@/helpers/helpers';
 import { StatBubble } from '@/components/home/StatBubble';
-import { WeatherMappedData } from '@/api/api.types';
+import { useWeatherStore } from '@/store/useWeatherStore';
 
-type DetailsSummaryProps = {
-  weather: WeatherMappedData;
-};
-
-export function DetailsSummary({ weather }: DetailsSummaryProps) {
-  const { city, temp, weatherCode } = weather;
-  const emoji = getConditionEmoji(weatherCode);
+export function DetailsSummary() {
+  const weather = useWeatherStore((state) => state.weather);
+  const selectedCity = useWeatherStore((state) => state.selectedCity);
   const { details, currentWeather } = getLocale();
 
+  if (!weather || !selectedCity) {
+    return null;
+  }
+
+  const { temp, weatherCode } = weather;
+  const emoji = getConditionEmoji(weatherCode);
   const weatherConditionLabel = weatherCodeToCondition(weatherCode);
 
   return (
     <section className='win98-window w-full'>
       <div className='win98-title-bar'>
-        {details.title} — {city}
+        {details.title} — {selectedCity.name}
       </div>
 
       <div className='win98-window-body'>
