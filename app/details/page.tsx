@@ -33,6 +33,7 @@ export default function DetailsPage() {
   return (
     <PageContainer>
       <DetailsSummary />
+      <DetailsStats />
       <Recommendations weather={weather} />
       <ForecastCard />
     </PageContainer>

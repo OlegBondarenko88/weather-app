@@ -1,18 +1,28 @@
+'use client';
+
+import { formatSunTimeForUser } from '@/helpers/helpers';
 import { getLocale } from '@/locale/locale';
 import { StatBubble } from '@/components/home/StatBubble';
-import type { WeatherMappedData } from '@/api/api.types';
-
-type DetailsStatsProps = {
-  weather: WeatherMappedData;
-};
+import { useWeatherStore } from '@/store/useWeatherStore';
 
 const mobileCardClass =
   'w-full max-sm:min-h-[4.75rem] max-sm:justify-center sm:h-full';
 
-export function DetailsStats({ weather }: DetailsStatsProps) {
+export function DetailsStats() {
+  const weather = useWeatherStore((state) => state.weather);
+  const selectedCity = useWeatherStore((state) => state.selectedCity);
+  const { details } = getLocale();
+
+  if (!weather || !selectedCity) {
+    return null;
+  }
+
   const { apparentTemperature, humidity, windSpeed, uvIndex, sunrise, sunset } =
     weather;
-  const { details } = getLocale();
+
+  const cityTimeZone = selectedCity.timezone;
+  const sunriseTime = formatSunTimeForUser(sunrise, cityTimeZone);
+  const sunsetTime = formatSunTimeForUser(sunset, cityTimeZone);
 
   const stats = [
     {
@@ -38,12 +48,12 @@ export function DetailsStats({ weather }: DetailsStatsProps) {
     {
       emoji: '🌅',
       label: details.sunrise,
-      value: sunrise,
+      value: sunriseTime,
     },
     {
       emoji: '🌇',
       label: details.sunset,
-      value: sunset,
+      value: sunsetTime,
     },
   ] as const;
 

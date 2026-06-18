@@ -155,6 +155,62 @@ export function getUserTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
 
+function getTimeZoneOffsetMs(date: Date, timeZone: string): number {
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hour12: false,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+
+  const parts = Object.fromEntries(
+    formatter
+      .formatToParts(date)
+      .filter((part) => part.type !== 'literal')
+      .map((part) => [part.type, part.value])
+  );
+
+  const asUtc = Date.UTC(
+    Number(parts.year),
+    Number(parts.month) - 1,
+    Number(parts.day),
+    Number(parts.hour),
+    Number(parts.minute),
+    Number(parts.second)
+  );
+
+  return asUtc - date.getTime();
+}
+
+function zonedDateTimeToUtc(isoLocalDateTime: string, timeZone: string): Date {
+  const [datePart, timePart = '00:00'] = isoLocalDateTime.split('T');
+  const [year, month, day] = datePart.split('-').map(Number);
+  const [hour, minute, second = 0] = timePart.split(':').map(Number);
+
+  const utcGuess = Date.UTC(year, month - 1, day, hour, minute, second);
+  const offset = getTimeZoneOffsetMs(new Date(utcGuess), timeZone);
+
+  return new Date(utcGuess - offset);
+}
+
+export function formatSunTimeForUser(
+  isoLocalDateTime: string,
+  sourceTimeZone: string,
+  targetTimeZone = getUserTimeZone()
+): string {
+  const instant = zonedDateTimeToUtc(isoLocalDateTime, sourceTimeZone);
+
+  return new Intl.DateTimeFormat(undefined, {
+    timeZone: targetTimeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(instant);
+}
+
 export function formatCurrentDate(timeZone: string): string {
   return new Intl.DateTimeFormat(undefined, {
     timeZone,
