@@ -102,7 +102,7 @@ export const en_US = {
   favorites: {
     title: '⭐ Favorites',
     subtitle: 'Quick access to weather for your saved cities.',
-    viewDetails: 'Open details',
+    viewDetails: 'View details',
     remove: 'Remove',
     empty: 'No favorites yet. Search for a city on Home to save it here.',
     goHome: '🏠 Go to Home',
