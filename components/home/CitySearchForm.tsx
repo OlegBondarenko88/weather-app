@@ -7,6 +7,7 @@ import {
 } from '@/api/client';
 import { CityResult } from '@/api/api.types';
 import { getErrorMessage } from '@/helpers/errors';
+import { ensureFavoriteCity } from '@/helpers/ensureFavoriteCity';
 import { hasOnlyLatinCharacters } from '@/helpers/validation';
 import { saveSelectedCity } from '@/helpers/selectedCityStorage';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -146,6 +147,7 @@ export function CitySearchForm() {
     searchRequestId.current += 1;
     saveSelectedCity(cityForWeather);
     setSelectedCity(cityForWeather);
+    void ensureFavoriteCity(cityForWeather.name);
     setCities([]);
     setCitiesError(null);
     setIsCitiesLoading(false);
